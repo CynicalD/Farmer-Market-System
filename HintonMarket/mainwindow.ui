@@ -76,8 +76,8 @@ p, li { white-space: pre-wrap; }
      <widget class="QLabel" name="label_5">
       <property name="geometry">
        <rect>
-        <x>210</x>
-        <y>0</y>
+        <x>200</x>
+        <y>-10</y>
         <width>371</width>
         <height>131</height>
        </rect>
@@ -275,6 +275,115 @@ p, li { white-space: pre-wrap; }
        </rect>
       </property>
      </widget>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>110</y>
+        <width>371</width>
+        <height>161</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="BusinessLicenceTab" native="true">
+       <attribute name="title">
+        <string>Business Licence</string>
+       </attribute>
+       <widget class="QLabel" name="LicenseNumberLabel">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>10</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Licencse Number</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ExpirationDateLabel">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Expiration Date</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="InsureanceTab" native="true">
+       <attribute name="title">
+        <string> Insurance</string>
+       </attribute>
+       <widget class="QLabel" name="PolicyNumberLabel">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>10</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Policy Number</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ExpirationDateLabel_2">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Expiration Date</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="FoodHandlerTab" native="true">
+       <attribute name="title">
+        <string> Food Handler</string>
+       </attribute>
+       <widget class="QLabel" name="ExpirationDateLabel_3">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Expiration Date</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ExpirationDateLabel_4">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>10</y>
+          <width>271</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Certification Number</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
     </widget>
     <widget class="QWidget" name="BrowseMarketDates">
      <widget class="QLabel" name="label_2">
@@ -305,9 +414,22 @@ p, li { white-space: pre-wrap; }
        </property>
       </item>
      </widget>
+     <widget class="QPushButton" name="bookStallButton">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>350</y>
+        <width>331</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Book Stall</string>
+      </property>
+     </widget>
     </widget>
-    <widget class="QWidget" name="BookStall">
-     <widget class="QLabel" name="label_3">
+    <widget class="QWidget" name="CancelStallBookings">
+     <widget class="QLabel" name="bookedStallList">
       <property name="geometry">
        <rect>
         <x>220</x>
@@ -317,10 +439,48 @@ p, li { white-space: pre-wrap; }
        </rect>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Book Stall&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Cancel Booked Stalls&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
-     <widget class="QListWidget" name="stallList">
+     <widget class="QListWidget" name="stallList_2">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>110</y>
+        <width>251</width>
+        <height>211</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="cancelBookedStallButton">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>330</y>
+        <width>251</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Cancel Booking</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="CancelWaitlist">
+     <widget class="QPushButton" name="CanelWaitlistButton">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>340</y>
+        <width>251</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Cancel Booking</string>
+      </property>
+     </widget>
+     <widget class="QListWidget" name="waitlistList">
       <property name="geometry">
        <rect>
         <x>280</x>
@@ -330,17 +490,17 @@ p, li { white-space: pre-wrap; }
        </rect>
       </property>
      </widget>
-     <widget class="QPushButton" name="bookStallButton">
+     <widget class="QLabel" name="label_10">
       <property name="geometry">
        <rect>
-        <x>290</x>
-        <y>340</y>
-        <width>231</width>
-        <height>25</height>
+        <x>210</x>
+        <y>10</y>
+        <width>371</width>
+        <height>131</height>
        </rect>
       </property>
       <property name="text">
-       <string>Book Stall</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Cancel Waitlisted Stalls&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
     </widget>
