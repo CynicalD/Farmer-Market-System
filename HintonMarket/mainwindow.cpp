@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QDebug>
+#include "marketschedule.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -37,7 +38,7 @@ MainWindow::MainWindow(QWidget *parent)
         "456 Oak Ave",
         FOOD,
         "LIC-1002", "2026-09-30",
-        "INS-2002", "Scotiabank", "2026-09-30",
+        "INS-2002", "Scotiabank", "2026-08-30",
         "FOOD-3002", "2026-09-30"
     ));
 
@@ -65,6 +66,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(ui->bookStallButton, &QPushButton::clicked, this, &MainWindow::handleBook);
     connect(ui->SignInButton, &QPushButton::clicked, this, &MainWindow::handleSignIn);
+    connect(ui->LogoutButton, &QPushButton::clicked, this, &MainWindow::handleLogOut);
+    connect(ui->SignOutOkButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
 }
 
 void MainWindow::handleBook()
@@ -108,11 +111,23 @@ void MainWindow::handleSignIn()
         if (v->getUsername() == input.toStdString() || v->getOwnerName() == input.toStdString()) {
             currentVendor = v;
 
-            ui->vendorNameLabel->setText(QString::fromStdString("Vendor name: \n" + currentVendor->getUsername()));
-            ui->businessNameLabel->setText(QString::fromStdString("Business name: \n" + currentVendor->getBusinessName()));
+            switch (currentVendor->getType()) {
+                    case FOOD:
+                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nFOOD"));
+                        break;
+                    case ARTISAN:
+                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nARTISAN"));
+                        break;
+                    default:
+                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nUNKNOWN"));
+                        break;
+                }
+
+            ui->vendorNameLabel->setText(QString::fromStdString("Vendor Name: \n" + currentVendor->getUsername()));
+            ui->businessNameLabel->setText(QString::fromStdString("Business Name: \n" + currentVendor->getBusinessName()));
             ui->emailLabel->setText(QString::fromStdString("Email: \n" + currentVendor->getEmail()));
             ui->phoneLabel->setText(QString::fromStdString("Phone: \n" + currentVendor->getPhone()));
-            ui->mailingAddressLabel->setText(QString::fromStdString("MailingAddress: \n" + currentVendor->getAddress()));
+            ui->mailingAddressLabel->setText(QString::fromStdString("Mailing Address: \n" + currentVendor->getAddress()));
 
             //qDebug() << "Business License Number: " << currentVendor->getBusinessLicenseExpiry().c_str();
 
@@ -124,6 +139,16 @@ void MainWindow::handleSignIn()
             ui->FoodHandlerCertification->setText(QString::fromStdString("Certification Number: " + currentVendor->getFoodHandlerCertNumber()));
             ui->FoodHandlerExpirationDate->setText(QString::fromStdString("Expiration Date: " + currentVendor->getFoodHandlerExpiry()));
 
+            if(currentVendor->getBusinessLicenseExpiry() <= LASTSUNDAY || currentVendor->getBusinessLicenseNumber() == ""
+               ||currentVendor->getInsuranceExpiry() <= LASTSUNDAY || currentVendor->getInsuranceProvider() == ""
+               || currentVendor->getInsurancePolicyNumber() == "" || currentVendor->getFoodHandlerCertNumber() == ""
+               || currentVendor->getFoodHandlerExpiry() <= LASTSUNDAY){
+
+               ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
+            } else {
+                ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: COMPLETE"));
+            }
+
             ui->UsernameTextEdit->clear();
             ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
             return;
@@ -132,6 +157,32 @@ void MainWindow::handleSignIn()
 
     qDebug() << "User not found";
     ui->signInStatusLabel->setText("User not found");
+}
+
+void MainWindow::handleLogOut(){
+
+    ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type: \n"));
+    ui->vendorNameLabel->setText(QString::fromStdString("Vendor Name: \n"));
+    ui->businessNameLabel->setText(QString::fromStdString("Business Name: \n"));
+    ui->emailLabel->setText(QString::fromStdString("Email: \n"));
+    ui->phoneLabel->setText(QString::fromStdString("Phone: \n"));
+    ui->mailingAddressLabel->setText(QString::fromStdString("Mailing Address: \n"));
+    ui->LicenseExpirationDateLabel->setText(QString::fromStdString("Expiration Date: "));
+    ui->LicenseNumberLabel->setText(QString::fromStdString("License Number: "));
+    ui->InsuranceExpirationDateLabel->setText(QString::fromStdString("Expiration Date: "));
+    ui->InsuranceProviderLabel->setText(QString::fromStdString("Provider: "));
+    ui->PolicyNumberLabel->setText(QString::fromStdString("Policy Number: "));
+    ui->FoodHandlerCertification->setText(QString::fromStdString("Certification Number: "));
+    ui->FoodHandlerExpirationDate->setText(QString::fromStdString("Expiration Date: "));
+    ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
+
+    currentVendor = nullptr;
+
+    ui->stackedWidget->setCurrentWidget(ui->SignOutPage);
+}
+
+void MainWindow::handleSignOutOk(){
+    ui->stackedWidget->setCurrentWidget(ui->SignInPage);
 }
 
 MainWindow::~MainWindow()

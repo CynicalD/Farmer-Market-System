@@ -4,6 +4,8 @@
 #include <vector>
 #include "marketdate.h"
 
+const std::string LASTSUNDAY = "2026-09-27";
+
 class MarketSchedule {
 
     private:

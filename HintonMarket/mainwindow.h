@@ -27,5 +27,7 @@ private:
 private slots:
     void handleBook();
     void handleSignIn();
+    void handleLogOut();
+    void handleSignOutOk();
 };
 #endif // MAINWINDOW_H
