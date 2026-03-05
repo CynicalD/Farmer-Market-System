@@ -14,6 +14,13 @@ bool MarketDate::hasCapacity(VendorType type) const {
         return artisanVendors.size() < 2;
 }
 
+int MarketDate::getCapacity(VendorType type) const {
+    if (type == FOOD)
+        return 2 - foodVendors.size();
+    else
+        return 2 - artisanVendors.size();
+}
+
 bool MarketDate::bookVendor(Vendor* vendor) {
 
     if (!hasCapacity(vendor->getType())) {

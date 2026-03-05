@@ -9,13 +9,14 @@ const std::string LASTSUNDAY = "2026-09-27";
 class MarketSchedule {
 
     private:
-        std::vector<MarketDate> dates;
+        std::vector<MarketDate> dates; 
 
     public:
         MarketSchedule();
 
         MarketDate* getDate(const std::string& date);
         bool book(Vendor* vendor, const std::string& date);
+        const std::vector<MarketDate>& getDates() const { return dates; }
 };
 
 #endif

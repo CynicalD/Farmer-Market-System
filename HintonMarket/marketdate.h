@@ -22,6 +22,7 @@ class MarketDate {
         std::string getDate() const;
 
         bool hasCapacity(VendorType type) const;
+        int getCapacity(VendorType type) const;
         bool bookVendor(Vendor* vendor);
         void cancelVendor(Vendor* vendor);
 };

@@ -31,5 +31,8 @@ private slots:
     void handleSignIn();
     void handleLogOut();
     void handleSignOutOk();
+    void setMarketDates();
+    void handleMarketScheduleNavigate();
+    void handleVendorDashboardNavigate();
 };
 #endif // MAINWINDOW_H

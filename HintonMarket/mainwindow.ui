@@ -24,7 +24,7 @@
      </rect>
     </property>
     <property name="currentIndex">
-     <number>7</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="SignInPage">
      <widget class="QPushButton" name="SignInButton">
@@ -469,13 +469,26 @@ p, li { white-space: pre-wrap; }
        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
       </property>
      </widget>
+     <widget class="QPushButton" name="BrowseMarketSchedule">
+      <property name="geometry">
+       <rect>
+        <x>600</x>
+        <y>50</y>
+        <width>121</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Market Schedule</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="BrowseMarketDates">
      <widget class="QLabel" name="label_2">
       <property name="geometry">
        <rect>
-        <x>200</x>
-        <y>10</y>
+        <x>230</x>
+        <y>0</y>
         <width>371</width>
         <height>131</height>
        </rect>
@@ -484,27 +497,12 @@ p, li { white-space: pre-wrap; }
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Browse Market Dates&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
-     <widget class="QListWidget" name="MarketDatesListWidget">
+     <widget class="QPushButton" name="bookStallButton_1">
       <property name="geometry">
        <rect>
-        <x>230</x>
-        <y>150</y>
-        <width>331</width>
-        <height>192</height>
-       </rect>
-      </property>
-      <item>
-       <property name="text">
-        <string>Example Item</string>
-       </property>
-      </item>
-     </widget>
-     <widget class="QPushButton" name="bookStallButton">
-      <property name="geometry">
-       <rect>
-        <x>230</x>
-        <y>350</y>
-        <width>331</width>
+        <x>20</x>
+        <y>260</y>
+        <width>361</width>
         <height>31</height>
        </rect>
       </property>
@@ -513,6 +511,235 @@ p, li { white-space: pre-wrap; }
       </property>
       <property name="checkable">
        <bool>false</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bookStallButton_2">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>260</y>
+        <width>361</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Book Stall</string>
+      </property>
+      <property name="checkable">
+       <bool>false</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bookStallButton_3">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>480</y>
+        <width>361</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Book Stall</string>
+      </property>
+      <property name="checkable">
+       <bool>false</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bookStallButton_4">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>480</y>
+        <width>361</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Book Stall</string>
+      </property>
+      <property name="checkable">
+       <bool>false</bool>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="marketDate1">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>120</y>
+        <width>361</width>
+        <height>141</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>date1</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <widget class="QLabel" name="ArtisanSpots1">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>30</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Artisan Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="FoodSpots1">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>50</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Food Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QGroupBox" name="marketDate2">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>120</y>
+        <width>361</width>
+        <height>141</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>date1</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <widget class="QLabel" name="ArtisanSpots2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>30</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Artisan Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="FoodSpots2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>50</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Food Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QGroupBox" name="marketDate3">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>340</y>
+        <width>361</width>
+        <height>141</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>date1</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <widget class="QLabel" name="ArtisanSpots3">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>30</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Artisan Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="FoodSpots3">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>50</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Food Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QGroupBox" name="marketDate4">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>340</y>
+        <width>361</width>
+        <height>141</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>date1</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <widget class="QLabel" name="ArtisanSpots4">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>30</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Artisan Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="FoodSpots4">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>50</y>
+         <width>301</width>
+         <height>17</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Food Vendor Spots Avalible: 0</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QPushButton" name="VendorDashboardButton">
+      <property name="geometry">
+       <rect>
+        <x>640</x>
+        <y>20</y>
+        <width>141</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Vendor Dashboard</string>
       </property>
      </widget>
     </widget>

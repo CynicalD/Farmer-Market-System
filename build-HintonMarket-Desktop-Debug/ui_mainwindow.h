@@ -11,6 +11,7 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QGroupBox>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QMainWindow>
@@ -65,10 +66,26 @@ public:
     QLabel *label;
     QPushButton *LogoutButton;
     QLabel *vendorTypeLabel;
+    QPushButton *BrowseMarketSchedule;
     QWidget *BrowseMarketDates;
     QLabel *label_2;
-    QListWidget *MarketDatesListWidget;
-    QPushButton *bookStallButton;
+    QPushButton *bookStallButton_1;
+    QPushButton *bookStallButton_2;
+    QPushButton *bookStallButton_3;
+    QPushButton *bookStallButton_4;
+    QGroupBox *marketDate1;
+    QLabel *ArtisanSpots1;
+    QLabel *FoodSpots1;
+    QGroupBox *marketDate2;
+    QLabel *ArtisanSpots2;
+    QLabel *FoodSpots2;
+    QGroupBox *marketDate3;
+    QLabel *ArtisanSpots3;
+    QLabel *FoodSpots3;
+    QGroupBox *marketDate4;
+    QLabel *ArtisanSpots4;
+    QLabel *FoodSpots4;
+    QPushButton *VendorDashboardButton;
     QWidget *CancelStallBookings;
     QLabel *bookedStallList;
     QListWidget *stallList_2;
@@ -215,20 +232,74 @@ public:
         vendorTypeLabel->setObjectName(QString::fromUtf8("vendorTypeLabel"));
         vendorTypeLabel->setGeometry(QRect(40, 110, 101, 31));
         vendorTypeLabel->setAlignment(Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop);
+        BrowseMarketSchedule = new QPushButton(VendorStatusDashBoard);
+        BrowseMarketSchedule->setObjectName(QString::fromUtf8("BrowseMarketSchedule"));
+        BrowseMarketSchedule->setGeometry(QRect(600, 50, 121, 25));
         stackedWidget->addWidget(VendorStatusDashBoard);
         BrowseMarketDates = new QWidget();
         BrowseMarketDates->setObjectName(QString::fromUtf8("BrowseMarketDates"));
         label_2 = new QLabel(BrowseMarketDates);
         label_2->setObjectName(QString::fromUtf8("label_2"));
-        label_2->setGeometry(QRect(200, 10, 371, 131));
-        MarketDatesListWidget = new QListWidget(BrowseMarketDates);
-        new QListWidgetItem(MarketDatesListWidget);
-        MarketDatesListWidget->setObjectName(QString::fromUtf8("MarketDatesListWidget"));
-        MarketDatesListWidget->setGeometry(QRect(230, 150, 331, 192));
-        bookStallButton = new QPushButton(BrowseMarketDates);
-        bookStallButton->setObjectName(QString::fromUtf8("bookStallButton"));
-        bookStallButton->setGeometry(QRect(230, 350, 331, 31));
-        bookStallButton->setCheckable(false);
+        label_2->setGeometry(QRect(230, 0, 371, 131));
+        bookStallButton_1 = new QPushButton(BrowseMarketDates);
+        bookStallButton_1->setObjectName(QString::fromUtf8("bookStallButton_1"));
+        bookStallButton_1->setGeometry(QRect(20, 260, 361, 31));
+        bookStallButton_1->setCheckable(false);
+        bookStallButton_2 = new QPushButton(BrowseMarketDates);
+        bookStallButton_2->setObjectName(QString::fromUtf8("bookStallButton_2"));
+        bookStallButton_2->setGeometry(QRect(410, 260, 361, 31));
+        bookStallButton_2->setCheckable(false);
+        bookStallButton_3 = new QPushButton(BrowseMarketDates);
+        bookStallButton_3->setObjectName(QString::fromUtf8("bookStallButton_3"));
+        bookStallButton_3->setGeometry(QRect(20, 480, 361, 31));
+        bookStallButton_3->setCheckable(false);
+        bookStallButton_4 = new QPushButton(BrowseMarketDates);
+        bookStallButton_4->setObjectName(QString::fromUtf8("bookStallButton_4"));
+        bookStallButton_4->setGeometry(QRect(410, 480, 361, 31));
+        bookStallButton_4->setCheckable(false);
+        marketDate1 = new QGroupBox(BrowseMarketDates);
+        marketDate1->setObjectName(QString::fromUtf8("marketDate1"));
+        marketDate1->setGeometry(QRect(20, 120, 361, 141));
+        marketDate1->setAlignment(Qt::AlignCenter);
+        ArtisanSpots1 = new QLabel(marketDate1);
+        ArtisanSpots1->setObjectName(QString::fromUtf8("ArtisanSpots1"));
+        ArtisanSpots1->setGeometry(QRect(10, 30, 301, 17));
+        FoodSpots1 = new QLabel(marketDate1);
+        FoodSpots1->setObjectName(QString::fromUtf8("FoodSpots1"));
+        FoodSpots1->setGeometry(QRect(10, 50, 301, 17));
+        marketDate2 = new QGroupBox(BrowseMarketDates);
+        marketDate2->setObjectName(QString::fromUtf8("marketDate2"));
+        marketDate2->setGeometry(QRect(410, 120, 361, 141));
+        marketDate2->setAlignment(Qt::AlignCenter);
+        ArtisanSpots2 = new QLabel(marketDate2);
+        ArtisanSpots2->setObjectName(QString::fromUtf8("ArtisanSpots2"));
+        ArtisanSpots2->setGeometry(QRect(10, 30, 301, 17));
+        FoodSpots2 = new QLabel(marketDate2);
+        FoodSpots2->setObjectName(QString::fromUtf8("FoodSpots2"));
+        FoodSpots2->setGeometry(QRect(10, 50, 301, 17));
+        marketDate3 = new QGroupBox(BrowseMarketDates);
+        marketDate3->setObjectName(QString::fromUtf8("marketDate3"));
+        marketDate3->setGeometry(QRect(20, 340, 361, 141));
+        marketDate3->setAlignment(Qt::AlignCenter);
+        ArtisanSpots3 = new QLabel(marketDate3);
+        ArtisanSpots3->setObjectName(QString::fromUtf8("ArtisanSpots3"));
+        ArtisanSpots3->setGeometry(QRect(0, 30, 301, 17));
+        FoodSpots3 = new QLabel(marketDate3);
+        FoodSpots3->setObjectName(QString::fromUtf8("FoodSpots3"));
+        FoodSpots3->setGeometry(QRect(0, 50, 301, 17));
+        marketDate4 = new QGroupBox(BrowseMarketDates);
+        marketDate4->setObjectName(QString::fromUtf8("marketDate4"));
+        marketDate4->setGeometry(QRect(410, 340, 361, 141));
+        marketDate4->setAlignment(Qt::AlignCenter);
+        ArtisanSpots4 = new QLabel(marketDate4);
+        ArtisanSpots4->setObjectName(QString::fromUtf8("ArtisanSpots4"));
+        ArtisanSpots4->setGeometry(QRect(10, 30, 301, 17));
+        FoodSpots4 = new QLabel(marketDate4);
+        FoodSpots4->setObjectName(QString::fromUtf8("FoodSpots4"));
+        FoodSpots4->setGeometry(QRect(10, 50, 301, 17));
+        VendorDashboardButton = new QPushButton(BrowseMarketDates);
+        VendorDashboardButton->setObjectName(QString::fromUtf8("VendorDashboardButton"));
+        VendorDashboardButton->setGeometry(QRect(640, 20, 141, 25));
         stackedWidget->addWidget(BrowseMarketDates);
         CancelStallBookings = new QWidget();
         CancelStallBookings->setObjectName(QString::fromUtf8("CancelStallBookings"));
@@ -299,7 +370,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        stackedWidget->setCurrentIndex(7);
+        stackedWidget->setCurrentIndex(1);
         tabWidget->setCurrentIndex(2);
 
 
@@ -347,15 +418,25 @@ public:
         label->setText(QCoreApplication::translate("MainWindow", "BUSINESS INFO", nullptr));
         LogoutButton->setText(QCoreApplication::translate("MainWindow", "Log out", nullptr));
         vendorTypeLabel->setText(QCoreApplication::translate("MainWindow", "Vendor Type: ", nullptr));
+        BrowseMarketSchedule->setText(QCoreApplication::translate("MainWindow", "Market Schedule", nullptr));
         label_2->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p align=\"center\"><span style=\" font-size:20pt;\">Browse Market Dates</span></p></body></html>", nullptr));
-
-        const bool __sortingEnabled = MarketDatesListWidget->isSortingEnabled();
-        MarketDatesListWidget->setSortingEnabled(false);
-        QListWidgetItem *___qlistwidgetitem = MarketDatesListWidget->item(0);
-        ___qlistwidgetitem->setText(QCoreApplication::translate("MainWindow", "Example Item", nullptr));
-        MarketDatesListWidget->setSortingEnabled(__sortingEnabled);
-
-        bookStallButton->setText(QCoreApplication::translate("MainWindow", "Book Stall", nullptr));
+        bookStallButton_1->setText(QCoreApplication::translate("MainWindow", "Book Stall", nullptr));
+        bookStallButton_2->setText(QCoreApplication::translate("MainWindow", "Book Stall", nullptr));
+        bookStallButton_3->setText(QCoreApplication::translate("MainWindow", "Book Stall", nullptr));
+        bookStallButton_4->setText(QCoreApplication::translate("MainWindow", "Book Stall", nullptr));
+        marketDate1->setTitle(QCoreApplication::translate("MainWindow", "date1", nullptr));
+        ArtisanSpots1->setText(QCoreApplication::translate("MainWindow", "Artisan Vendor Spots Avalible: 0", nullptr));
+        FoodSpots1->setText(QCoreApplication::translate("MainWindow", "Food Vendor Spots Avalible: 0", nullptr));
+        marketDate2->setTitle(QCoreApplication::translate("MainWindow", "date1", nullptr));
+        ArtisanSpots2->setText(QCoreApplication::translate("MainWindow", "Artisan Vendor Spots Avalible: 0", nullptr));
+        FoodSpots2->setText(QCoreApplication::translate("MainWindow", "Food Vendor Spots Avalible: 0", nullptr));
+        marketDate3->setTitle(QCoreApplication::translate("MainWindow", "date1", nullptr));
+        ArtisanSpots3->setText(QCoreApplication::translate("MainWindow", "Artisan Vendor Spots Avalible: 0", nullptr));
+        FoodSpots3->setText(QCoreApplication::translate("MainWindow", "Food Vendor Spots Avalible: 0", nullptr));
+        marketDate4->setTitle(QCoreApplication::translate("MainWindow", "date1", nullptr));
+        ArtisanSpots4->setText(QCoreApplication::translate("MainWindow", "Artisan Vendor Spots Avalible: 0", nullptr));
+        FoodSpots4->setText(QCoreApplication::translate("MainWindow", "Food Vendor Spots Avalible: 0", nullptr));
+        VendorDashboardButton->setText(QCoreApplication::translate("MainWindow", "Vendor Dashboard", nullptr));
         bookedStallList->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p align=\"center\"><span style=\" font-size:20pt;\">Cancel Booked Stalls</span></p></body></html>", nullptr));
         cancelBookedStallButton->setText(QCoreApplication::translate("MainWindow", "Cancel Booking", nullptr));
         SignOutOkButton->setText(QCoreApplication::translate("MainWindow", "OK", nullptr));

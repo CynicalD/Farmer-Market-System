@@ -71,51 +71,50 @@ MainWindow::MainWindow(QWidget *parent)
         "Sarah Patel"
     ));
 
-    // Add market dates to UI list (dont know if this works)
-    ui->MarketDatesListWidget->addItem("2026-05-10");
-    ui->MarketDatesListWidget->addItem("2026-05-17");
-    ui->MarketDatesListWidget->addItem("2026-05-24");
-    ui->MarketDatesListWidget->addItem("2026-05-31");
+    setMarketDates();
 
-    connect(ui->bookStallButton, &QPushButton::clicked, this, &MainWindow::handleBook);
     connect(ui->SignInButton, &QPushButton::clicked, this, &MainWindow::handleSignIn);
     connect(ui->LogoutButton, &QPushButton::clicked, this, &MainWindow::handleLogOut);
     connect(ui->SignOutOkButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
     connect(ui->AdminButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
     connect(ui->OperatorButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
+    connect(ui->BrowseMarketSchedule, &QPushButton::clicked,
+            this, &MainWindow::handleMarketScheduleNavigate);
+    connect(ui->VendorDashboardButton, &QPushButton::clicked,
+            this, &MainWindow::handleVendorDashboardNavigate);
 }
 
 void MainWindow::handleBook()
 {
-    qDebug() << "BOOK CLICKED";
+//    qDebug() << "BOOK CLICKED";
 
-    if (!currentVendor) {
-        qDebug() << "No current vendor";
-        return;
-    }
+//    if (!currentVendor) {
+//        qDebug() << "No current vendor";
+//        return;
+//    }
 
-    QListWidgetItem* item = ui->MarketDatesListWidget->currentItem();
-    if (!item) {
-        qDebug() << "No item selected";
-        return;
-    }
+//    QListWidgetItem* item = ui->MarketDatesListWidget->currentItem();
+//    if (!item) {
+//        qDebug() << "No item selected";
+//        return;
+//    }
 
-    QString selectedDate = item->text();
-    qDebug() << "Selected date:" << selectedDate;
+//    QString selectedDate = item->text();
+//    qDebug() << "Selected date:" << selectedDate;
 
-    bool success = schedule.book(currentVendor, selectedDate.toStdString());
-    qDebug() << "Booking success:" << success;
+//    bool success = schedule.book(currentVendor, selectedDate.toStdString());
+//    qDebug() << "Booking success:" << success;
 
-    if (success) {
-        ui->stallBookingAlert->setText("Booking Confirmed");
+//    if (success) {
+//        ui->stallBookingAlert->setText("Booking Confirmed");
 
-        ui->activeBooking->clear();
-        ui->activeBooking->addItem(selectedDate);
+//        ui->activeBooking->clear();
+//        ui->activeBooking->addItem(selectedDate);
 
-        ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
-    } else {
-        ui->stallBookingAlert->setText("Added to Waitlist or Already Booked");
-    }
+//        ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
+//    } else {
+//        ui->stallBookingAlert->setText("Added to Waitlist or Already Booked");
+//    }
 }
 
 void MainWindow::handleSignIn()
@@ -213,6 +212,72 @@ void MainWindow::handleLogOut(){
 
 void MainWindow::handleSignOutOk(){
     ui->stackedWidget->setCurrentWidget(ui->SignInPage);
+}
+
+void MainWindow::setMarketDates() {
+    const auto& dates = schedule.getDates();
+
+    QLabel* artisanLabels[4] = {
+        ui->ArtisanSpots1,
+        ui->ArtisanSpots2,
+        ui->ArtisanSpots3,
+        ui->ArtisanSpots4
+    };
+
+    QLabel* foodLabels[4] = {
+        ui->FoodSpots1,
+        ui->FoodSpots2,
+        ui->FoodSpots3,
+        ui->FoodSpots4
+    };
+
+    QGroupBox* MarketDateTitle[4] = {
+        ui->marketDate1,
+        ui->marketDate2,
+        ui->marketDate3,
+        ui->marketDate4
+    };
+
+    QPushButton* BookStallButtons[4] = {
+        ui->bookStallButton_1,
+        ui->bookStallButton_2,
+        ui->bookStallButton_3,
+        ui->bookStallButton_4
+    };
+
+    for (int i = 0; i < 4; ++i) {
+
+        MarketDateTitle[i]->setTitle(QString::fromStdString(dates[i].getDate()));
+
+        artisanLabels[i]->setText(
+            QString("Artisan Spots Available: %1").arg(dates[i].getCapacity(ARTISAN))
+        );
+
+        foodLabels[i]->setText(
+            QString("Food Spots Available: %1").arg(dates[i].getCapacity(FOOD))
+        );
+
+        if (dates[i].getCapacity(FOOD) > 0 || dates[i].getCapacity(ARTISAN) > 0) {
+                BookStallButtons[i]->setText("Book Stall");
+            } else {
+                BookStallButtons[i]->setText("Join Waiting List");
+            }
+
+
+
+    }
+}
+
+void MainWindow::handleMarketScheduleNavigate()
+{
+    ui->stackedWidget->setCurrentWidget(ui->BrowseMarketDates);
+
+}
+
+void MainWindow::handleVendorDashboardNavigate()
+{
+    ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
+
 }
 
 MainWindow::~MainWindow()
