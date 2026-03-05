@@ -55,12 +55,18 @@ OBJECTS_DIR   = ./
 SOURCES       = ../HintonMarket/main.cpp \
 		../HintonMarket/mainwindow.cpp \
 		../HintonMarket/marketdate.cpp \
+		../HintonMarket/marketoperator.cpp \
 		../HintonMarket/marketschedule.cpp \
+		../HintonMarket/systemadministrator.cpp \
+		../HintonMarket/user.cpp \
 		../HintonMarket/vendor.cpp moc_mainwindow.cpp
 OBJECTS       = main.o \
 		mainwindow.o \
 		marketdate.o \
+		marketoperator.o \
 		marketschedule.o \
+		systemadministrator.o \
+		user.o \
 		vendor.o \
 		moc_mainwindow.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
@@ -143,11 +149,17 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/lex.prf \
 		../HintonMarket/HintonMarket.pro ../HintonMarket/mainwindow.h \
 		../HintonMarket/marketdate.h \
+		../HintonMarket/marketoperator.h \
 		../HintonMarket/marketschedule.h \
+		../HintonMarket/systemadministrator.h \
+		../HintonMarket/user.h \
 		../HintonMarket/vendor.h ../HintonMarket/main.cpp \
 		../HintonMarket/mainwindow.cpp \
 		../HintonMarket/marketdate.cpp \
+		../HintonMarket/marketoperator.cpp \
 		../HintonMarket/marketschedule.cpp \
+		../HintonMarket/systemadministrator.cpp \
+		../HintonMarket/user.cpp \
 		../HintonMarket/vendor.cpp
 QMAKE_TARGET  = HintonMarket
 DESTDIR       = 
@@ -334,8 +346,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../HintonMarket/mainwindow.h ../HintonMarket/marketdate.h ../HintonMarket/marketschedule.h ../HintonMarket/vendor.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../HintonMarket/main.cpp ../HintonMarket/mainwindow.cpp ../HintonMarket/marketdate.cpp ../HintonMarket/marketschedule.cpp ../HintonMarket/vendor.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../HintonMarket/mainwindow.h ../HintonMarket/marketdate.h ../HintonMarket/marketoperator.h ../HintonMarket/marketschedule.h ../HintonMarket/systemadministrator.h ../HintonMarket/user.h ../HintonMarket/vendor.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../HintonMarket/main.cpp ../HintonMarket/mainwindow.cpp ../HintonMarket/marketdate.cpp ../HintonMarket/marketoperator.cpp ../HintonMarket/marketschedule.cpp ../HintonMarket/systemadministrator.cpp ../HintonMarket/user.cpp ../HintonMarket/vendor.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../HintonMarket/mainwindow.ui $(DISTDIR)/
 
 
@@ -372,6 +384,10 @@ compiler_moc_header_make_all: moc_mainwindow.cpp
 compiler_moc_header_clean:
 	-$(DEL_FILE) moc_mainwindow.cpp
 moc_mainwindow.cpp: ../HintonMarket/mainwindow.h \
+		../HintonMarket/marketschedule.h \
+		../HintonMarket/marketdate.h \
+		../HintonMarket/vendor.h \
+		../HintonMarket/user.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include '/home/student/Desktop/3004 deliverable/GitFile/HintonMarket/build-HintonMarket-Desktop-Debug/moc_predefs.h' -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I'/home/student/Desktop/3004 deliverable/GitFile/HintonMarket/HintonMarket' -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/11 -I/usr/include/x86_64-linux-gnu/c++/11 -I/usr/include/c++/11/backward -I/usr/lib/gcc/x86_64-linux-gnu/11/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../HintonMarket/mainwindow.h -o moc_mainwindow.cpp
@@ -397,23 +413,47 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_ui
 
 ####### Compile
 
-main.o: ../HintonMarket/main.cpp ../HintonMarket/mainwindow.h
+main.o: ../HintonMarket/main.cpp ../HintonMarket/mainwindow.h \
+		../HintonMarket/marketschedule.h \
+		../HintonMarket/marketdate.h \
+		../HintonMarket/vendor.h \
+		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../HintonMarket/main.cpp
 
 mainwindow.o: ../HintonMarket/mainwindow.cpp ../HintonMarket/mainwindow.h \
-		ui_mainwindow.h
+		../HintonMarket/marketschedule.h \
+		../HintonMarket/marketdate.h \
+		../HintonMarket/vendor.h \
+		../HintonMarket/user.h \
+		ui_mainwindow.h \
+		../HintonMarket/marketoperator.h \
+		../HintonMarket/systemadministrator.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../HintonMarket/mainwindow.cpp
 
 marketdate.o: ../HintonMarket/marketdate.cpp ../HintonMarket/marketdate.h \
-		../HintonMarket/vendor.h
+		../HintonMarket/vendor.h \
+		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketdate.o ../HintonMarket/marketdate.cpp
+
+marketoperator.o: ../HintonMarket/marketoperator.cpp ../HintonMarket/marketoperator.h \
+		../HintonMarket/user.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketoperator.o ../HintonMarket/marketoperator.cpp
 
 marketschedule.o: ../HintonMarket/marketschedule.cpp ../HintonMarket/marketschedule.h \
 		../HintonMarket/marketdate.h \
-		../HintonMarket/vendor.h
+		../HintonMarket/vendor.h \
+		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketschedule.o ../HintonMarket/marketschedule.cpp
 
-vendor.o: ../HintonMarket/vendor.cpp ../HintonMarket/vendor.h
+systemadministrator.o: ../HintonMarket/systemadministrator.cpp ../HintonMarket/systemadministrator.h \
+		../HintonMarket/user.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o systemadministrator.o ../HintonMarket/systemadministrator.cpp
+
+user.o: ../HintonMarket/user.cpp ../HintonMarket/user.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o user.o ../HintonMarket/user.cpp
+
+vendor.o: ../HintonMarket/vendor.cpp ../HintonMarket/vendor.h \
+		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o vendor.o ../HintonMarket/vendor.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 

@@ -80,6 +80,14 @@ public:
     QPushButton *CanelWaitlistButton;
     QListWidget *waitlistList;
     QLabel *label_10;
+    QWidget *MarketOperatorPage;
+    QLabel *label_6;
+    QLabel *label_11;
+    QPushButton *OperatorButton;
+    QWidget *SystemAdministratorPage;
+    QLabel *label_12;
+    QLabel *label_13;
+    QPushButton *AdminButton;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -255,6 +263,31 @@ public:
         label_10->setObjectName(QString::fromUtf8("label_10"));
         label_10->setGeometry(QRect(210, 10, 371, 131));
         stackedWidget->addWidget(CancelWaitlist);
+        MarketOperatorPage = new QWidget();
+        MarketOperatorPage->setObjectName(QString::fromUtf8("MarketOperatorPage"));
+        label_6 = new QLabel(MarketOperatorPage);
+        label_6->setObjectName(QString::fromUtf8("label_6"));
+        label_6->setGeometry(QRect(310, 150, 181, 51));
+        label_11 = new QLabel(MarketOperatorPage);
+        label_11->setObjectName(QString::fromUtf8("label_11"));
+        label_11->setGeometry(QRect(220, 90, 351, 41));
+        label_11->setTextFormat(Qt::RichText);
+        OperatorButton = new QPushButton(MarketOperatorPage);
+        OperatorButton->setObjectName(QString::fromUtf8("OperatorButton"));
+        OperatorButton->setGeometry(QRect(340, 220, 83, 25));
+        stackedWidget->addWidget(MarketOperatorPage);
+        SystemAdministratorPage = new QWidget();
+        SystemAdministratorPage->setObjectName(QString::fromUtf8("SystemAdministratorPage"));
+        label_12 = new QLabel(SystemAdministratorPage);
+        label_12->setObjectName(QString::fromUtf8("label_12"));
+        label_12->setGeometry(QRect(200, 80, 401, 51));
+        label_13 = new QLabel(SystemAdministratorPage);
+        label_13->setObjectName(QString::fromUtf8("label_13"));
+        label_13->setGeometry(QRect(310, 170, 161, 17));
+        AdminButton = new QPushButton(SystemAdministratorPage);
+        AdminButton->setObjectName(QString::fromUtf8("AdminButton"));
+        AdminButton->setGeometry(QRect(340, 220, 83, 25));
+        stackedWidget->addWidget(SystemAdministratorPage);
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName(QString::fromUtf8("menubar"));
@@ -266,7 +299,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(7);
         tabWidget->setCurrentIndex(2);
 
 
@@ -329,6 +362,12 @@ public:
         label_4->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p><span style=\" font-size:12pt; font-weight:600;\">Successfully Signed Out!</span></p></body></html>", nullptr));
         CanelWaitlistButton->setText(QCoreApplication::translate("MainWindow", "Cancel Booking", nullptr));
         label_10->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p align=\"center\"><span style=\" font-size:20pt;\">Cancel Waitlisted Stalls</span></p></body></html>", nullptr));
+        label_6->setText(QCoreApplication::translate("MainWindow", "Currently under build...", nullptr));
+        label_11->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p><span style=\" font-size:16pt; font-weight:600;\">Market Operator Dashboard</span></p></body></html>", nullptr));
+        OperatorButton->setText(QCoreApplication::translate("MainWindow", "OK", nullptr));
+        label_12->setText(QCoreApplication::translate("MainWindow", "<html><head/><body><p><span style=\" font-size:16pt; font-weight:600;\">System Administrator Dashboard</span></p></body></html>", nullptr));
+        label_13->setText(QCoreApplication::translate("MainWindow", "Currently under build...", nullptr));
+        AdminButton->setText(QCoreApplication::translate("MainWindow", "OK", nullptr));
     } // retranslateUi
 
 };

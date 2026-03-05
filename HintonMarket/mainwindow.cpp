@@ -1,12 +1,14 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QDebug>
-#include "marketschedule.h"
+#include "marketoperator.h"
+#include "systemadministrator.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , currentVendor(nullptr)
+    , currentUser(nullptr)
 {
     ui->setupUi(this);
 
@@ -15,7 +17,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Testing vendor
     // currentVendor = new Vendor("alice", "Alice Bakery", FOOD);
 
-    // 3 dummy users (only vendors)
+    // 5 dummy users (3 vendors, 1 operator, 1 admin)
     users.push_back(new Vendor(
         "alice",
         "Alice Bakery",
@@ -55,8 +57,19 @@ MainWindow::MainWindow(QWidget *parent)
         "", ""   // No food cert
     ));
 
-    currentVendor = nullptr;
+    currentUser = nullptr;
 
+    // Operator
+    users.push_back(new MarketOperator(
+        "michael",
+        "Michael Turner"
+    ));
+
+    // Admin
+    users.push_back(new SystemAdministrator(
+        "sarah",
+        "Sarah Patel"
+    ));
 
     // Add market dates to UI list (dont know if this works)
     ui->MarketDatesListWidget->addItem("2026-05-10");
@@ -68,6 +81,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->SignInButton, &QPushButton::clicked, this, &MainWindow::handleSignIn);
     connect(ui->LogoutButton, &QPushButton::clicked, this, &MainWindow::handleLogOut);
     connect(ui->SignOutOkButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
+    connect(ui->AdminButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
+    connect(ui->OperatorButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
 }
 
 void MainWindow::handleBook()
@@ -107,50 +122,64 @@ void MainWindow::handleSignIn()
 {
     QString input = ui->UsernameTextEdit->toPlainText().trimmed();
 
-    for (Vendor* v : users) {
-        if (v->getUsername() == input.toStdString() || v->getOwnerName() == input.toStdString()) {
-            currentVendor = v;
+    for (User* u : users) {
+        if (u->getUsername() == input.toStdString() || u->getName() == input.toStdString()) {
+            currentUser = u;
 
-            switch (currentVendor->getType()) {
-                    case FOOD:
-                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nFOOD"));
-                        break;
-                    case ARTISAN:
-                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nARTISAN"));
-                        break;
-                    default:
-                        ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nUNKNOWN"));
-                        break;
-                }
+            if (u->getUserType() == VENDOR) {
+                 currentVendor = dynamic_cast<Vendor*>(u);
 
-            ui->vendorNameLabel->setText(QString::fromStdString("Vendor Name: \n" + currentVendor->getUsername()));
-            ui->businessNameLabel->setText(QString::fromStdString("Business Name: \n" + currentVendor->getBusinessName()));
-            ui->emailLabel->setText(QString::fromStdString("Email: \n" + currentVendor->getEmail()));
-            ui->phoneLabel->setText(QString::fromStdString("Phone: \n" + currentVendor->getPhone()));
-            ui->mailingAddressLabel->setText(QString::fromStdString("Mailing Address: \n" + currentVendor->getAddress()));
 
-            //qDebug() << "Business License Number: " << currentVendor->getBusinessLicenseExpiry().c_str();
+                 switch (currentVendor->getType()) {
+                         case FOOD:
+                             ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nFOOD"));
+                             break;
+                         case ARTISAN:
+                             ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nARTISAN"));
+                             break;
+                         default:
+                             ui->vendorTypeLabel->setText(QString::fromStdString("Vendor Type:\nUNKNOWN"));
+                             break;
+                     }
 
-            ui->LicenseExpirationDateLabel->setText(QString::fromStdString("Expiration Date: " + currentVendor->getBusinessLicenseExpiry()));
-            ui->LicenseNumberLabel->setText(QString::fromStdString("License Number: " + currentVendor->getBusinessLicenseNumber()));
-            ui->InsuranceExpirationDateLabel->setText(QString::fromStdString("Expiration Date: " + currentVendor->getInsuranceExpiry()));
-            ui->InsuranceProviderLabel->setText(QString::fromStdString("Provider: " + currentVendor->getInsuranceProvider()));
-            ui->PolicyNumberLabel->setText(QString::fromStdString("Policy Number: " + currentVendor->getInsurancePolicyNumber()));
-            ui->FoodHandlerCertification->setText(QString::fromStdString("Certification Number: " + currentVendor->getFoodHandlerCertNumber()));
-            ui->FoodHandlerExpirationDate->setText(QString::fromStdString("Expiration Date: " + currentVendor->getFoodHandlerExpiry()));
+                 ui->vendorNameLabel->setText(QString::fromStdString("Vendor Name: \n" + currentVendor->getName()));
+                 ui->businessNameLabel->setText(QString::fromStdString("Business Name: \n" + currentVendor->getBusinessName()));
+                 ui->emailLabel->setText(QString::fromStdString("Email: \n" + currentVendor->getEmail()));
+                 ui->phoneLabel->setText(QString::fromStdString("Phone: \n" + currentVendor->getPhone()));
+                 ui->mailingAddressLabel->setText(QString::fromStdString("Mailing Address: \n" + currentVendor->getAddress()));
 
-            if(currentVendor->getBusinessLicenseExpiry() <= LASTSUNDAY || currentVendor->getBusinessLicenseNumber() == ""
-               ||currentVendor->getInsuranceExpiry() <= LASTSUNDAY || currentVendor->getInsuranceProvider() == ""
-               || currentVendor->getInsurancePolicyNumber() == "" || currentVendor->getFoodHandlerCertNumber() == ""
-               || currentVendor->getFoodHandlerExpiry() <= LASTSUNDAY){
+                 //qDebug() << "Business License Number: " << currentVendor->getBusinessLicenseExpiry().c_str();
 
-               ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
-            } else {
-                ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: COMPLETE"));
+                 ui->LicenseExpirationDateLabel->setText(QString::fromStdString("Expiration Date: " + currentVendor->getBusinessLicenseExpiry()));
+                 ui->LicenseNumberLabel->setText(QString::fromStdString("License Number: " + currentVendor->getBusinessLicenseNumber()));
+                 ui->InsuranceExpirationDateLabel->setText(QString::fromStdString("Expiration Date: " + currentVendor->getInsuranceExpiry()));
+                 ui->InsuranceProviderLabel->setText(QString::fromStdString("Provider: " + currentVendor->getInsuranceProvider()));
+                 ui->PolicyNumberLabel->setText(QString::fromStdString("Policy Number: " + currentVendor->getInsurancePolicyNumber()));
+                 ui->FoodHandlerCertification->setText(QString::fromStdString("Certification Number: " + currentVendor->getFoodHandlerCertNumber()));
+                 ui->FoodHandlerExpirationDate->setText(QString::fromStdString("Expiration Date: " + currentVendor->getFoodHandlerExpiry()));
+
+                 if(currentVendor->getBusinessLicenseExpiry() <= LASTSUNDAY || currentVendor->getBusinessLicenseNumber() == ""
+                    ||currentVendor->getInsuranceExpiry() <= LASTSUNDAY || currentVendor->getInsuranceProvider() == ""
+                    || currentVendor->getInsurancePolicyNumber() == "" || (currentVendor->getType() == FOOD && (currentVendor->getFoodHandlerCertNumber() == ""
+                    || currentVendor->getFoodHandlerExpiry() <= LASTSUNDAY))){
+
+                    ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
+                 } else {
+                     ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: COMPLETE"));
+                 }
+
+                 ui->UsernameTextEdit->clear();
+                 ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
+            }
+            else if (u->getUserType() == OPERATOR) {
+                 ui->UsernameTextEdit->clear();
+                 ui->stackedWidget->setCurrentWidget(ui->MarketOperatorPage);
+            }
+            else if (u->getUserType() == ADMIN) {
+                 ui->UsernameTextEdit->clear();
+                 ui->stackedWidget->setCurrentWidget(ui->SystemAdministratorPage);
             }
 
-            ui->UsernameTextEdit->clear();
-            ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
             return;
         }
     }
@@ -177,6 +206,7 @@ void MainWindow::handleLogOut(){
     ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
 
     currentVendor = nullptr;
+    currentUser = nullptr;
 
     ui->stackedWidget->setCurrentWidget(ui->SignOutPage);
 }

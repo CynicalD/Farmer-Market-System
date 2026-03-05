@@ -12,13 +12,19 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     marketdate.cpp \
+    marketoperator.cpp \
     marketschedule.cpp \
+    systemadministrator.cpp \
+    user.cpp \
     vendor.cpp
 
 HEADERS += \
     mainwindow.h \
     marketdate.h \
+    marketoperator.h \
     marketschedule.h \
+    systemadministrator.h \
+    user.h \
     vendor.h
 
 FORMS += \

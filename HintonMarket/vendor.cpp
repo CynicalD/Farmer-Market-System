@@ -2,7 +2,7 @@
 
 Vendor::Vendor(std::string username,
                std::string businessName,
-               std::string ownerName,
+               std::string name,
                std::string email,
                std::string phone,
                std::string address,
@@ -14,9 +14,8 @@ Vendor::Vendor(std::string username,
                std::string insuranceExp,
                std::string foodCertNum,
                std::string foodCertExp)
-            : username(username),
+            : User(username, name),
               businessName(businessName),
-              ownerName(ownerName),
               email(email),
               phone(phone),
               address(address),
@@ -35,6 +34,8 @@ bool Vendor::hasBooking() const {
     return !bookedDate.empty();
 }
 
+UserType Vendor::getUserType() const {return VENDOR;}
+
 std::string Vendor::getBookedDate() const {return bookedDate;}
 
 VendorType Vendor::getType() const {return type;}
@@ -43,11 +44,11 @@ void Vendor::setBooking(const std::string& date) {bookedDate = date;}
 
 void Vendor::cancelBooking() {bookedDate = "";}
 
-std::string Vendor::getUsername() const {return username;}
+//std::string Vendor::getUsername() const {return username;}
 
 std::string Vendor::getBusinessName() const {return businessName;}
 
-std::string Vendor::getOwnerName() const {return ownerName;}
+//std::string Vendor::getName() const {return name;}
 
 std::string Vendor::getEmail() const {return email;}
 

@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "marketschedule.h"
 #include "vendor.h"
+#include "user.h"
 #include <vector>
 
 QT_BEGIN_NAMESPACE
@@ -22,7 +23,8 @@ private:
     Ui::MainWindow *ui;
     MarketSchedule schedule;
     Vendor* currentVendor;
-    std::vector<Vendor*> users;
+    User* currentUser;
+    std::vector<User*> users;
 
 private slots:
     void handleBook();

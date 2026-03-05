@@ -1,15 +1,16 @@
 #ifndef VENDOR_H
 #define VENDOR_H
 #include <string>
+#include "user.h"
 
 enum VendorType { FOOD, ARTISAN };
 
-class Vendor {
+class Vendor : public User {
 
     private:
-        std::string username;
+        //std::string username;
         std::string businessName;
-        std::string ownerName;
+        //std::string ownerName;
         std::string email;
         std::string phone;
         std::string address;
@@ -42,6 +43,9 @@ class Vendor {
                std::string foodCertExp);
 
         bool hasBooking() const;
+
+        UserType getUserType() const override;
+
         std::string getBookedDate() const;
         VendorType getType() const;
         std::string getUsername() const;
