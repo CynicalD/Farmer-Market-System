@@ -2,6 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "marketschedule.h"
+#include "vendor.h"
+#include <vector>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -17,5 +20,12 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    MarketSchedule schedule;
+    Vendor* currentVendor;
+    std::vector<Vendor*> users;
+
+private slots:
+    void handleBook();
+    void handleSignIn();
 };
 #endif // MAINWINDOW_H

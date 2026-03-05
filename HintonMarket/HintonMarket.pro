@@ -10,10 +10,16 @@ CONFIG += c++11
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    marketdate.cpp \
+    marketschedule.cpp \
+    vendor.cpp
 
 HEADERS += \
-    mainwindow.h
+    mainwindow.h \
+    marketdate.h \
+    marketschedule.h \
+    vendor.h
 
 FORMS += \
     mainwindow.ui

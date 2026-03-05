@@ -24,7 +24,7 @@
      </rect>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="SignInPage">
      <widget class="QPushButton" name="SignInButton">
@@ -54,11 +54,10 @@
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans'; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
-&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Username&lt;/p&gt;
 &lt;p align=&quot;center&quot; style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label">
+     <widget class="QLabel" name="LoginStatusLabel">
       <property name="geometry">
        <rect>
         <x>250</x>
@@ -69,6 +68,32 @@ p, li { white-space: pre-wrap; }
       </property>
       <property name="text">
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:26pt;&quot;&gt;Hinton Market&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="signInStatusLabel">
+      <property name="geometry">
+       <rect>
+        <x>270</x>
+        <y>200</y>
+        <width>191</width>
+        <height>17</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>270</x>
+        <y>180</y>
+        <width>161</width>
+        <height>17</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Enter Name/Username</string>
       </property>
      </widget>
     </widget>
@@ -89,79 +114,81 @@ p, li { white-space: pre-wrap; }
      <widget class="QLabel" name="businessNameLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
+        <x>40</x>
         <y>110</y>
-        <width>331</width>
-        <height>17</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>BusinessName</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="BusinessInfo">
-      <property name="geometry">
-       <rect>
-        <x>50</x>
-        <y>90</y>
         <width>111</width>
-        <height>17</height>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
-       <string>Business Info:</string>
+       <string>Business Name: </string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
       </property>
      </widget>
-     <widget class="QLabel" name="ownerNameLabel">
+     <widget class="QLabel" name="vendorNameLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>130</y>
-        <width>331</width>
-        <height>17</height>
+        <x>40</x>
+        <y>150</y>
+        <width>111</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
-       <string>OwnerName</string>
+       <string>Vendor Name:</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
       </property>
      </widget>
      <widget class="QLabel" name="emailLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>150</y>
-        <width>331</width>
-        <height>17</height>
+        <x>40</x>
+        <y>190</y>
+        <width>111</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
        <string>Email</string>
       </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      </property>
      </widget>
      <widget class="QLabel" name="phoneLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>170</y>
-        <width>331</width>
-        <height>17</height>
+        <x>40</x>
+        <y>230</y>
+        <width>101</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
        <string>Phone</string>
       </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      </property>
      </widget>
-     <widget class="QLabel" name="mailingAdressLabel">
+     <widget class="QLabel" name="mailingAddressLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>190</y>
-        <width>331</width>
-        <height>17</height>
+        <x>40</x>
+        <y>270</y>
+        <width>101</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
        <string>Mailing Address</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
       </property>
      </widget>
      <widget class="QLabel" name="label_6">
@@ -288,9 +315,9 @@ p, li { white-space: pre-wrap; }
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>2</number>
       </property>
-      <widget class="QWidget" name="BusinessLicenceTab" native="true">
+      <widget class="QWidget" name="BusinessLicenceTab">
        <attribute name="title">
         <string>Business Licence</string>
        </attribute>
@@ -307,7 +334,7 @@ p, li { white-space: pre-wrap; }
          <string>Licencse Number</string>
         </property>
        </widget>
-       <widget class="QLabel" name="ExpirationDateLabel">
+       <widget class="QLabel" name="LicenseExpirationDateLabel">
         <property name="geometry">
          <rect>
           <x>10</x>
@@ -321,7 +348,7 @@ p, li { white-space: pre-wrap; }
         </property>
        </widget>
       </widget>
-      <widget class="QWidget" name="InsureanceTab" native="true">
+      <widget class="QWidget" name="InsureanceTab">
        <attribute name="title">
         <string> Insurance</string>
        </attribute>
@@ -330,33 +357,46 @@ p, li { white-space: pre-wrap; }
          <rect>
           <x>10</x>
           <y>10</y>
-          <width>271</width>
+          <width>351</width>
           <height>17</height>
          </rect>
         </property>
         <property name="text">
-         <string>Policy Number</string>
+         <string>Policy Number:</string>
         </property>
        </widget>
-       <widget class="QLabel" name="ExpirationDateLabel_2">
+       <widget class="QLabel" name="InsuranceExpirationDateLabel">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>50</y>
+          <width>351</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Expiration Date:</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="InsuranceProviderLabel">
         <property name="geometry">
          <rect>
           <x>10</x>
           <y>30</y>
-          <width>271</width>
+          <width>351</width>
           <height>17</height>
          </rect>
         </property>
         <property name="text">
-         <string>Expiration Date</string>
+         <string>Insurance Provider:</string>
         </property>
        </widget>
       </widget>
-      <widget class="QWidget" name="FoodHandlerTab" native="true">
+      <widget class="QWidget" name="FoodHandlerTab">
        <attribute name="title">
         <string> Food Handler</string>
        </attribute>
-       <widget class="QLabel" name="ExpirationDateLabel_3">
+       <widget class="QLabel" name="FoodHandlerExpirationDate">
         <property name="geometry">
          <rect>
           <x>10</x>
@@ -369,7 +409,7 @@ p, li { white-space: pre-wrap; }
          <string>Expiration Date</string>
         </property>
        </widget>
-       <widget class="QLabel" name="ExpirationDateLabel_4">
+       <widget class="QLabel" name="FoodHandlerCertification">
         <property name="geometry">
          <rect>
           <x>10</x>
@@ -383,6 +423,22 @@ p, li { white-space: pre-wrap; }
         </property>
        </widget>
       </widget>
+     </widget>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>90</y>
+        <width>101</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>BUSINESS INFO</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      </property>
      </widget>
     </widget>
     <widget class="QWidget" name="BrowseMarketDates">
@@ -425,6 +481,9 @@ p, li { white-space: pre-wrap; }
       </property>
       <property name="text">
        <string>Book Stall</string>
+      </property>
+      <property name="checkable">
+       <bool>false</bool>
       </property>
      </widget>
     </widget>
