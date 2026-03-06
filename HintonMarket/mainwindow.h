@@ -27,11 +27,11 @@ private:
     std::vector<User*> users;
 
 private slots:
-    void handleBook();
+    void handleBook(const QString& date);
     void handleSignIn();
     void handleLogOut();
     void handleSignOutOk();
-    void setMarketDates();
+    void UpdateMarketScheduleUI();
     void handleMarketScheduleNavigate();
     void handleVendorDashboardNavigate();
 };

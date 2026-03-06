@@ -45,6 +45,19 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
+        "bob2",
+        "Bob Foods2",
+        "Bob Smith2",
+        "bob2@email.com",
+        "6132-222-2222",
+        "4562 Oak Ave",
+        FOOD,
+        "LIC-10022", "2026-09-30",
+        "INS-20022", "Scotiabank", "2026-08-30",
+        "FOOD-30022", "2026-09-30"
+    ));
+
+    users.push_back(new Vendor(
         "eve",
         "Eve Art Studio",
         "Eve Brown",
@@ -71,8 +84,6 @@ MainWindow::MainWindow(QWidget *parent)
         "Sarah Patel"
     ));
 
-    setMarketDates();
-
     connect(ui->SignInButton, &QPushButton::clicked, this, &MainWindow::handleSignIn);
     connect(ui->LogoutButton, &QPushButton::clicked, this, &MainWindow::handleLogOut);
     connect(ui->SignOutOkButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
@@ -82,39 +93,53 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::handleMarketScheduleNavigate);
     connect(ui->VendorDashboardButton, &QPushButton::clicked,
             this, &MainWindow::handleVendorDashboardNavigate);
+
+
+    //Buttons
+    connect(ui->bookStallButton_1, &QPushButton::clicked, this, [this]() {
+        handleBook(ui->marketDate1->title());
+    });
+
+    connect(ui->bookStallButton_2, &QPushButton::clicked, this, [this]() {
+        handleBook(ui->marketDate2->title());
+    });
+
+    connect(ui->bookStallButton_3, &QPushButton::clicked, this, [this]() {
+        handleBook(ui->marketDate3->title());
+    });
+
+    connect(ui->bookStallButton_4, &QPushButton::clicked, this, [this]() {
+        handleBook(ui->marketDate4->title());
+    });
 }
 
-void MainWindow::handleBook()
+void MainWindow::handleBook(const QString& date)
 {
-//    qDebug() << "BOOK CLICKED";
+    if (!currentVendor) {
+        qDebug() << "No current vendor";
+        return;
+    }
 
-//    if (!currentVendor) {
-//        qDebug() << "No current vendor";
-//        return;
-//    }
 
-//    QListWidgetItem* item = ui->MarketDatesListWidget->currentItem();
-//    if (!item) {
-//        qDebug() << "No item selected";
-//        return;
-//    }
+    std::string dateStr = date.toStdString();
 
-//    QString selectedDate = item->text();
-//    qDebug() << "Selected date:" << selectedDate;
+    // Book the stall
+    bool success = schedule.book(currentVendor, dateStr);
+    qDebug() << "Booking date:" << date << "success:" << success;
 
-//    bool success = schedule.book(currentVendor, selectedDate.toStdString());
-//    qDebug() << "Booking success:" << success;
 
-//    if (success) {
-//        ui->stallBookingAlert->setText("Booking Confirmed");
+    if (success) {
+        ui->stallBookingAlert->setText("Booking Confirmed");
 
-//        ui->activeBooking->clear();
-//        ui->activeBooking->addItem(selectedDate);
+        ui->activeBooking->clear();
+        ui->activeBooking->addItem(date);
 
-//        ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
-//    } else {
-//        ui->stallBookingAlert->setText("Added to Waitlist or Already Booked");
-//    }
+        UpdateMarketScheduleUI();
+
+        ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
+    } else {
+        ui->stallBookingAlert->setText("Added to Waitlist or Already Booked");
+    }
 }
 
 void MainWindow::handleSignIn()
@@ -214,7 +239,7 @@ void MainWindow::handleSignOutOk(){
     ui->stackedWidget->setCurrentWidget(ui->SignInPage);
 }
 
-void MainWindow::setMarketDates() {
+void MainWindow::UpdateMarketScheduleUI() {
     const auto& dates = schedule.getDates();
 
     QLabel* artisanLabels[4] = {
@@ -257,7 +282,7 @@ void MainWindow::setMarketDates() {
             QString("Food Spots Available: %1").arg(dates[i].getCapacity(FOOD))
         );
 
-        if (dates[i].getCapacity(FOOD) > 0 || dates[i].getCapacity(ARTISAN) > 0) {
+        if (dates[i].getCapacity(currentVendor->getType()) > 0) {
                 BookStallButtons[i]->setText("Book Stall");
             } else {
                 BookStallButtons[i]->setText("Join Waiting List");
@@ -270,6 +295,7 @@ void MainWindow::setMarketDates() {
 
 void MainWindow::handleMarketScheduleNavigate()
 {
+    UpdateMarketScheduleUI();
     ui->stackedWidget->setCurrentWidget(ui->BrowseMarketDates);
 
 }
