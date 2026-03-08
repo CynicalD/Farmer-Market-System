@@ -21,12 +21,15 @@ MarketDate* MarketSchedule::getDate(const std::string& date) {
 
 bool MarketSchedule::book(Vendor* vendor, const std::string& date) {
 
-    if (vendor->hasBooking())
-        return false;
-
-    MarketDate* d = getDate(date);
-    if (!d)
-        return false;
-
+    //two vendor checks before being able to book
+    if (vendor->getBookedDatesListSize() >=4 )
+        {return false;}
+    else if (vendor->isAlreadyBooked(date)) {return false;}
+    
+    //get current week (date) and delegate to taht week
+    MarketDate* d = getDate(date);    
+    if (!d) {return false;}
     return d->bookVendor(vendor);
+
+    
 }

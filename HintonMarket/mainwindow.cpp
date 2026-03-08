@@ -17,9 +17,9 @@ MainWindow::MainWindow(QWidget *parent)
     // Testing vendor
     // currentVendor = new Vendor("alice", "Alice Bakery", FOOD);
 
-    // 5 dummy users (3 vendors, 1 operator, 1 admin)
+    // 5 dummy users (3 vendors, 1 operator, 1 admin. * Bob2 is duplicate of Bob for test)
     users.push_back(new Vendor(
-        "alice",
+        "Alice",
         "Alice Bakery",
         "Alice Johnson",
         "alice@email.com",
@@ -32,7 +32,7 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "bob",
+        "Bob",
         "Bob Foods",
         "Bob Smith",
         "bob@email.com",
@@ -45,7 +45,7 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "bob2",
+        "Bob2",
         "Bob Foods2",
         "Bob Smith2",
         "bob2@email.com",
@@ -58,7 +58,7 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "eve",
+        "Eve",
         "Eve Art Studio",
         "Eve Brown",
         "eve@email.com",
@@ -66,7 +66,7 @@ MainWindow::MainWindow(QWidget *parent)
         "789 Pine Rd",
         ARTISAN,
         "LIC-2001", "2026-09-30",
-        "INS-3001", "TD Insurance", "2026-09-30",
+        "INS-3001", "TD Insurance", "2026-09-30", 
         "", ""   // No food cert
     ));
 
@@ -74,7 +74,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Operator
     users.push_back(new MarketOperator(
-        "michael",
+        "Michael",
         "Michael Turner"
     ));
 
@@ -151,7 +151,7 @@ void MainWindow::handleSignIn()
             currentUser = u;
 
             if (u->getUserType() == VENDOR) {
-                 currentVendor = dynamic_cast<Vendor*>(u);
+                 currentVendor = dynamic_cast<Vendor*>(u); //set currVendor as user "vendor" type
 
 
                  switch (currentVendor->getType()) {
@@ -182,15 +182,11 @@ void MainWindow::handleSignIn()
                  ui->FoodHandlerCertification->setText(QString::fromStdString("Certification Number: " + currentVendor->getFoodHandlerCertNumber()));
                  ui->FoodHandlerExpirationDate->setText(QString::fromStdString("Expiration Date: " + currentVendor->getFoodHandlerExpiry()));
 
-                 if(currentVendor->getBusinessLicenseExpiry() <= LASTSUNDAY || currentVendor->getBusinessLicenseNumber() == ""
-                    ||currentVendor->getInsuranceExpiry() <= LASTSUNDAY || currentVendor->getInsuranceProvider() == ""
-                    || currentVendor->getInsurancePolicyNumber() == "" || (currentVendor->getType() == FOOD && (currentVendor->getFoodHandlerCertNumber() == ""
-                    || currentVendor->getFoodHandlerExpiry() <= LASTSUNDAY))){
-
-                    ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: INCOMPLETE"));
-                 } else {
-                     ui->ComplianceDocumentationStatusLabel->setText(QString::fromStdString("Compliance Documentation Status: COMPLETE"));
-                 }
+                if (currentVendor->isCompliant(LASTSUNDAY)){
+                    ui->ComplianceDocumentationStatusLabel->setText("Compliance Document Status: COMPLETE");
+                } else{
+                    ui->ComplianceDocumentationStatusLabel->setText("Compliance Document Status: INCOMPLETE");
+                }
 
                  ui->UsernameTextEdit->clear();
                  ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);

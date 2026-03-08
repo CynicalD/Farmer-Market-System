@@ -23,21 +23,22 @@ int MarketDate::getCapacity(VendorType type) const {
 
 bool MarketDate::bookVendor(Vendor* vendor) {
 
+    //this if adds to waitlist if full
     if (!hasCapacity(vendor->getType())) {
         if (vendor->getType() == FOOD)
             foodWaitlist.push(vendor);
         else
             artisanWaitlist.push(vendor);
 
-        return false;           // added to waitlist
+        return false;           
     }
-
+    //this if adds to vendor list
     if (vendor->getType() == FOOD)
         foodVendors.push_back(vendor);
     else
         artisanVendors.push_back(vendor);
 
-    vendor->setBooking(date);
+    vendor->addBooking(date);
     return true;
 }
 

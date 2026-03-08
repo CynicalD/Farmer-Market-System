@@ -37,7 +37,7 @@ MOVE          = mv -f
 TAR           = tar -cf
 COMPRESS      = gzip -9f
 DISTNAME      = HintonMarket1.0.0
-DISTDIR = /home/student/Desktop/3004\ deliverable/GitFile/HintonMarket/build-HintonMarket-Desktop-Debug/.tmp/HintonMarket1.0.0
+DISTDIR = /home/student/HintonMarket/build-HintonMarket-Desktop-Debug/.tmp/HintonMarket1.0.0
 LINK          = g++
 LFLAGS        = 
 LIBS          = $(SUBLIBS) /usr/lib/x86_64-linux-gnu/libQt5Widgets.so /usr/lib/x86_64-linux-gnu/libQt5Gui.so /usr/lib/x86_64-linux-gnu/libQt5Core.so -lGL -lpthread   
@@ -126,7 +126,6 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
-		../HintonMarket/.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -229,7 +228,6 @@ Makefile: ../HintonMarket/HintonMarket.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
-		.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -309,7 +307,6 @@ Makefile: ../HintonMarket/HintonMarket.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf:
-.qmake.stash:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf:
@@ -390,7 +387,7 @@ moc_mainwindow.cpp: ../HintonMarket/mainwindow.h \
 		../HintonMarket/user.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include '/home/student/Desktop/3004 deliverable/GitFile/HintonMarket/build-HintonMarket-Desktop-Debug/moc_predefs.h' -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I'/home/student/Desktop/3004 deliverable/GitFile/HintonMarket/HintonMarket' -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/11 -I/usr/include/x86_64-linux-gnu/c++/11 -I/usr/include/c++/11/backward -I/usr/lib/gcc/x86_64-linux-gnu/11/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../HintonMarket/mainwindow.h -o moc_mainwindow.cpp
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/HintonMarket/build-HintonMarket-Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/HintonMarket/HintonMarket -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/11 -I/usr/include/x86_64-linux-gnu/c++/11 -I/usr/include/c++/11/backward -I/usr/lib/gcc/x86_64-linux-gnu/11/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../HintonMarket/mainwindow.h -o moc_mainwindow.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -435,8 +432,7 @@ marketdate.o: ../HintonMarket/marketdate.cpp ../HintonMarket/marketdate.h \
 		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketdate.o ../HintonMarket/marketdate.cpp
 
-marketoperator.o: ../HintonMarket/marketoperator.cpp ../HintonMarket/marketoperator.h \
-		../HintonMarket/user.h
+marketoperator.o: ../HintonMarket/marketoperator.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketoperator.o ../HintonMarket/marketoperator.cpp
 
 marketschedule.o: ../HintonMarket/marketschedule.cpp ../HintonMarket/marketschedule.h \
@@ -445,8 +441,7 @@ marketschedule.o: ../HintonMarket/marketschedule.cpp ../HintonMarket/marketsched
 		../HintonMarket/user.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marketschedule.o ../HintonMarket/marketschedule.cpp
 
-systemadministrator.o: ../HintonMarket/systemadministrator.cpp ../HintonMarket/systemadministrator.h \
-		../HintonMarket/user.h
+systemadministrator.o: ../HintonMarket/systemadministrator.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o systemadministrator.o ../HintonMarket/systemadministrator.cpp
 
 user.o: ../HintonMarket/user.cpp ../HintonMarket/user.h
