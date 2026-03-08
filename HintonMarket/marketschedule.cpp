@@ -22,7 +22,7 @@ MarketDate* MarketSchedule::getDate(const std::string& date) {
 bool MarketSchedule::book(Vendor* vendor, const std::string& date) {
 
     //two vendor checks before being able to book
-    if (vendor->getBookedDatesListSize() >=4 )
+    if (vendor->getBookedDatesListSize() >=1)
         {return false;}
     else if (vendor->isAlreadyBooked(date)) {return false;}
     

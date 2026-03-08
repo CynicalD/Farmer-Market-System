@@ -71,6 +71,7 @@ void Vendor::cancelBooking() {bookedDate = "";}
 std::string Vendor::getBusinessName() const {return businessName;}
 
 //std::string Vendor::getName() const {return name;}
+
 //Instead of setting date, add date to thsi vendor's bookedDatesList
 void Vendor::addBooking(const std::string& date){
     bookedDatesList.push_back(date);
