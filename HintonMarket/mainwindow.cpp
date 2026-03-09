@@ -3,6 +3,7 @@
 #include <QDebug>
 #include "marketoperator.h"
 #include "systemadministrator.h"
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -58,6 +59,33 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
+        "Bob3",
+        "Bob Foods3",
+        "Bob Smith3",
+        "bob3@email.com",
+        "6132-222-22232",
+        "45623 Oak Ave",
+        FOOD,
+        "LIC-10022", "2026-09-30",
+        "INS-20022", "Scotiabank", "2026-09-30",
+        "FOOD-30022", "2026-09-30"
+    ));
+
+    users.push_back(new Vendor(
+        "Bob4",
+        "Bob Foods3",
+        "Bob Smith3",
+        "bob3@email.com",
+        "6132-222-22232",
+        "45623 Oak Ave",
+        FOOD,
+        "LIC-10022", "2026-09-30",
+        "INS-20022", "Scotiabank", "2026-09-30",
+        "FOOD-30022", "2026-09-30"
+    ));
+
+
+    users.push_back(new Vendor(
         "Eve",
         "Eve Art Studio",
         "Eve Brown",
@@ -69,6 +97,17 @@ MainWindow::MainWindow(QWidget *parent)
         "INS-3001", "TD Insurance", "2026-09-30", 
         "", ""   // No food cert
     ));
+
+    //This is for testing waitlist _______________________
+    std::string date = schedule.getDates()[0].getDate();
+    schedule.book(static_cast<Vendor*>(users[0]), date);
+    schedule.book(static_cast<Vendor*>(users[1]), date);
+
+    std::string date2 = schedule.getDates()[1].getDate();
+    schedule.book(static_cast<Vendor*>(users[2]), date2);
+    schedule.book(static_cast<Vendor*>(users[3]), date2);
+    //This is for testing waitlist _______________________
+    //Llog in as Bob4 to test
 
     currentUser = nullptr;
 
@@ -124,22 +163,37 @@ void MainWindow::handleBook(const QString& date)
     std::string dateStr = date.toStdString();
 
     // Book the stall
-    bool success = schedule.book(currentVendor, dateStr);
-    qDebug() << "Booking date:" << date << "success:" << success;
+    BookingStatusResult status = schedule.book(currentVendor, dateStr);
 
-
-    if (success) {
-        ui->stallBookingAlert->setText("Booking Confirmed");
+    if (status == SUCCESS) {
+        ui->stallBookingAlert->setText("Booking Confirmed for "  + date);
 
         ui->activeBooking->clear();
         ui->activeBooking->addItem(date);
 
         UpdateMarketScheduleUI();
 
-        ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
-    } else {
-        ui->stallBookingAlert->setText("Added to Waitlist or Already Booked");
+
+        QMessageBox::information(this, "Booking Confirmed",
+                                 "Your stall has been successfully booked for " + date);
+
+    } else if (status == WAITLIST) {
+        ui->stallBookingAlert->setText("Addded to waitlist for " + date);
+
+
+        QMessageBox::information(this, "Waid to waitlist Added",
+                                 "You have been added to the waitlist for " + date);
+    } else if (status == FAILURE_ALREADY_BOOKED) {
+        QMessageBox::critical(this, "ERROR: Already Booked",
+                                 "You have already booked / are in the waitlist for " + date);
+    } else if (status == FAILURE_MULTIPLE_BOOKINGS) {
+        QMessageBox::critical(this, "ERROR: Multiple Bookings",
+                                 "You can only book one booking at a time");
+    } else if (status == FAILURE_UNKNOWN) {
+        QMessageBox::critical(this, "ERROR: UNKOWN",
+                                 "UNKNOWN ERROR");
     }
+    UpdateVendorWaitlistUI();
 }
 
 void MainWindow::handleSignIn()
@@ -195,7 +249,22 @@ void MainWindow::handleSignIn()
                 }
 
                  ui->UsernameTextEdit->clear();
+
+                 ui->stallBookingAlert->setText("");
+                 ui->stallBookingAlert->setStyleSheet("color: red;");
+
+                 ui->stallCancelAlertLabel->setText("");
+                 ui->stallCancelAlertLabel->setStyleSheet("color: red;");
+
+                 ui->vendorNextAlertLabel->setText("");
+                 ui->vendorNextAlertLabel->setStyleSheet("color: red;");
+
+
                  ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
+
+
+
+                 UpdateVendorWaitlistUI();
             }
             else if (u->getUserType() == OPERATOR) {
                  ui->UsernameTextEdit->clear();
@@ -299,6 +368,27 @@ void MainWindow::UpdateMarketScheduleUI() {
     }
 }
 
+void MainWindow::UpdateVendorWaitlistUI()
+{
+    ui->activeWaitlist->clear();
+
+    for (const MarketDate &date : schedule.getDates()) {
+
+        int spot = date.getSpotInQueue(currentVendor);
+
+        // vendor not in queue
+        if (spot == -1)
+            continue;
+
+        QString dateText = QString::fromStdString(date.getDate());
+        QString displayText = dateText + " - Spot " + QString::number(spot);
+
+        QListWidgetItem *item = new QListWidgetItem(displayText);
+
+        ui->activeWaitlist->addItem(item);
+    }
+}
+
 void MainWindow::handleMarketScheduleNavigate()
 {
     UpdateMarketScheduleUI();
@@ -311,6 +401,7 @@ void MainWindow::handleVendorDashboardNavigate()
     ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
 
 }
+
 
 MainWindow::~MainWindow()
 {

@@ -6,6 +6,8 @@
 #include <queue>
 #include "vendor.h"
 
+enum BookingStatusResult {SUCCESS, WAITLIST, FAILURE_ALREADY_BOOKED, FAILURE_MULTIPLE_BOOKINGS, FAILURE_UNKNOWN};
+
 class MarketDate {
     private:
         std::string date;
@@ -23,8 +25,10 @@ class MarketDate {
 
         bool hasCapacity(VendorType type) const;
         int getCapacity(VendorType type) const;
-        bool bookVendor(Vendor* vendor);
+        BookingStatusResult bookVendor(Vendor* vendor);
+        int getSpotInQueue(Vendor* vendor) const;
         void cancelVendor(Vendor* vendor);
+        void removeFromWaitlist(Vendor* vendor);
 };
 
 #endif

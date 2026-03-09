@@ -15,7 +15,7 @@ class MarketSchedule {
         MarketSchedule();
 
         MarketDate* getDate(const std::string& date);
-        bool book(Vendor* vendor, const std::string& date);
+        BookingStatusResult book(Vendor* vendor, const std::string& date);
         const std::vector<MarketDate>& getDates() const { return dates; }
 };
 

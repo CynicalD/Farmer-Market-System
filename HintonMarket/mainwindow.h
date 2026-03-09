@@ -32,6 +32,7 @@ private slots:
     void handleLogOut();
     void handleSignOutOk();
     void UpdateMarketScheduleUI();
+    void UpdateVendorWaitlistUI();
     void handleMarketScheduleNavigate();
     void handleVendorDashboardNavigate();
 };

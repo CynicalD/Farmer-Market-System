@@ -21,7 +21,7 @@ int MarketDate::getCapacity(VendorType type) const {
         return 2 - artisanVendors.size();
 }
 
-bool MarketDate::bookVendor(Vendor* vendor) {
+BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
 
     //this if adds to waitlist if full
     if (!hasCapacity(vendor->getType())) {
@@ -30,7 +30,7 @@ bool MarketDate::bookVendor(Vendor* vendor) {
         else
             artisanWaitlist.push(vendor);
 
-        return false;           
+        return WAITLIST;
     }
     //this if adds to vendor list
     if (vendor->getType() == FOOD)
@@ -39,7 +39,29 @@ bool MarketDate::bookVendor(Vendor* vendor) {
         artisanVendors.push_back(vendor);
 
     vendor->addBooking(date);
-    return true;
+    return SUCCESS;
+}
+
+int MarketDate::getSpotInQueue(Vendor* vendor) const
+{
+    std::queue<Vendor*> temp;
+
+    if (vendor->getType() == FOOD)
+        temp = foodWaitlist;
+    else
+        temp = artisanWaitlist;
+
+    int position = 1;
+
+    while (!temp.empty()) {
+        if (temp.front() == vendor)
+            return position;
+
+        temp.pop();
+        position++;
+    }
+
+    return -1; // vendor not in queue
 }
 
 void MarketDate::cancelVendor(Vendor* vendor) {
@@ -54,4 +76,19 @@ void MarketDate::cancelVendor(Vendor* vendor) {
     }
 
     vendor->cancelBooking();
+}
+
+void MarketDate::removeFromWaitlist(Vendor* vendor) {
+    auto removeVendorFromQueue = [vendor](std::queue<Vendor*>& q) {
+        std::queue<Vendor*> temp;
+        while (!q.empty()) {
+            if (q.front() != vendor)
+                temp.push(q.front());
+            q.pop();
+        }
+        q = std::move(temp);
+    };
+
+    removeVendorFromQueue(foodWaitlist);
+    removeVendorFromQueue(artisanWaitlist);
 }
