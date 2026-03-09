@@ -40,7 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
         "456 Oak Ave",
         FOOD,
         "LIC-1002", "2026-09-30",
-        "INS-2002", "Scotiabank", "2026-08-30",
+        "INS-2002", "Scotiabank", "2026-09-30",
         "FOOD-3002", "2026-09-30"
     ));
 
@@ -53,7 +53,7 @@ MainWindow::MainWindow(QWidget *parent)
         "4562 Oak Ave",
         FOOD,
         "LIC-10022", "2026-09-30",
-        "INS-20022", "Scotiabank", "2026-08-30",
+        "INS-20022", "Scotiabank", "2026-09-30",
         "FOOD-30022", "2026-09-30"
     ));
 
@@ -152,7 +152,13 @@ void MainWindow::handleSignIn()
 
             if (u->getUserType() == VENDOR) {
                  currentVendor = dynamic_cast<Vendor*>(u); //set currVendor as user "vendor" type
-
+                 //we need to reintroduce the currentVendor's active bookings here when they sign out and sign back in 
+                //i can iterate through the dates usign getDates, then pass that date to isAlreadyBooked for thsi currentVendor
+                for(const auto& date: schedule.getDates()) {
+                    if(currentVendor->isAlreadyBooked(date.getDate())){
+                        ui->activeBooking->addItem(QString::fromStdString(date.getDate()));
+                    }
+                }
 
                  switch (currentVendor->getType()) {
                          case FOOD:
@@ -228,6 +234,10 @@ void MainWindow::handleLogOut(){
     currentVendor = nullptr;
     currentUser = nullptr;
 
+    //I ssues not clearing the added elements in HandleBook:
+    ui->activeBooking->clear();
+    ui->activeWaitlist->clear();
+    ui->waitlistList->clear();
     ui->stackedWidget->setCurrentWidget(ui->SignOutPage);
 }
 
