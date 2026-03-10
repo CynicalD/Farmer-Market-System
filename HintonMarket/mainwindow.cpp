@@ -167,13 +167,6 @@ void MainWindow::handleBook(const QString& date)
 
     if (status == SUCCESS) {
         ui->stallBookingAlert->setText("Booking Confirmed for "  + date);
-
-        ui->activeBooking->clear();
-        ui->activeBooking->addItem(date);
-
-        UpdateMarketScheduleUI();
-
-
         QMessageBox::information(this, "Booking Confirmed",
                                  "Your stall has been successfully booked for " + date);
 
@@ -186,13 +179,15 @@ void MainWindow::handleBook(const QString& date)
     } else if (status == FAILURE_ALREADY_BOOKED) {
         QMessageBox::critical(this, "ERROR: Already Booked",
                                  "You have already booked / are in the waitlist for " + date);
-    } else if (status == FAILURE_MULTIPLE_BOOKINGS) {
-        QMessageBox::critical(this, "ERROR: Multiple Bookings",
-                                 "You can only book one booking at a time");
+    } else if (status == FAILURE_ALREADY_IN_WAITLIST) {
+        QMessageBox::critical(this, "ERROR: Already in waitlist",
+                                 "You can only be in the waitlist once");
     } else if (status == FAILURE_UNKNOWN) {
         QMessageBox::critical(this, "ERROR: UNKOWN",
                                  "UNKNOWN ERROR");
     }
+    UpdateVendorBookingsUI();
+    UpdateMarketScheduleUI();
     UpdateVendorWaitlistUI();
 }
 
@@ -208,11 +203,7 @@ void MainWindow::handleSignIn()
                  currentVendor = dynamic_cast<Vendor*>(u); //set currVendor as user "vendor" type
                  //we need to reintroduce the currentVendor's active bookings here when they sign out and sign back in 
                 //i can iterate through the dates usign getDates, then pass that date to isAlreadyBooked for thsi currentVendor
-                for(const auto& date: schedule.getDates()) {
-                    if(currentVendor->isAlreadyBooked(date.getDate())){
-                        ui->activeBooking->addItem(QString::fromStdString(date.getDate()));
-                    }
-                }
+
 
                  switch (currentVendor->getType()) {
                          case FOOD:
@@ -263,7 +254,7 @@ void MainWindow::handleSignIn()
                  ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
 
 
-
+                 UpdateVendorBookingsUI();
                  UpdateVendorWaitlistUI();
             }
             else if (u->getUserType() == OPERATOR) {
@@ -304,7 +295,7 @@ void MainWindow::handleLogOut(){
     currentUser = nullptr;
 
     //I ssues not clearing the added elements in HandleBook:
-    ui->activeBooking->clear();
+    ui->activeBookings->clear();
     ui->activeWaitlist->clear();
     ui->waitlistList->clear();
     ui->stackedWidget->setCurrentWidget(ui->SignOutPage);
@@ -386,6 +377,14 @@ void MainWindow::UpdateVendorWaitlistUI()
         QListWidgetItem *item = new QListWidgetItem(displayText);
 
         ui->activeWaitlist->addItem(item);
+    }
+}
+
+void MainWindow::UpdateVendorBookingsUI()
+{
+    ui->activeBookings->clear();
+    for (const auto& date : currentVendor->getBookedDates()) {
+        ui->activeBookings->addItem(QString::fromStdString(date));
     }
 }
 

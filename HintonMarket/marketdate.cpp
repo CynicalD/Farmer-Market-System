@@ -30,6 +30,7 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         else
             artisanWaitlist.push(vendor);
 
+        vendor->addWaitingListDate(date);
         return WAITLIST;
     }
     //this if adds to vendor list
@@ -75,7 +76,7 @@ void MarketDate::cancelVendor(Vendor* vendor) {
         }
     }
 
-    vendor->cancelBooking();
+    vendor->cancelBooking(date);
 }
 
 void MarketDate::removeFromWaitlist(Vendor* vendor) {

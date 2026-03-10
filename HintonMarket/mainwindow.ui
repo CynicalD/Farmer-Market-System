@@ -24,7 +24,7 @@
      </rect>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>5</number>
     </property>
     <widget class="QWidget" name="SignInPage">
      <widget class="QPushButton" name="SignInButton">
@@ -243,7 +243,7 @@ p, li { white-space: pre-wrap; }
        <string>Waitlist:</string>
       </property>
      </widget>
-     <widget class="QListWidget" name="activeBooking">
+     <widget class="QListWidget" name="activeBookings">
       <property name="geometry">
        <rect>
         <x>540</x>

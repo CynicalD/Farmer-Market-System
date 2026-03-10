@@ -20,7 +20,6 @@ Vendor::Vendor(std::string username,
               phone(phone),
               address(address),
               type(type),
-              bookedDate(""),
               businessLicenseNumber(licenseNum),
               businessLicenseExpiry(licenseExp),
               insurancePolicyNumber(insuranceNum),
@@ -46,25 +45,53 @@ bool Vendor::isCompliant(const std::string& seasonEndDate) const {
     return true;
 }
 //returns the size of list of vendor's booked dates.   
-const int Vendor::getBookedDatesListSize() const {return bookedDatesList.size();}
+int Vendor::getBookedDatesListSize() const {return bookedDatesList.size();}
+
+const std::vector<std::string>& Vendor::getBookedDates() const {
+    return bookedDatesList;
+}
 
 //checks if date has already been booked (in bookedDatesList)
-bool Vendor::isAlreadyBooked(const std::string& date) const {
-    for (const std::string& bookedDate : bookedDatesList) {
-        if (date == bookedDate){return true;}
-    } return false;
+bool Vendor::isDateBooked(const std::string& date) const {
+    for (const auto& d : bookedDatesList) {
+        if (d == date) {
+            return true;
+        }
+    }
+    return false;
+}
+bool Vendor::isWaitingListDateBooked(const std::string& date) const {
+    for (const auto& d : waitingListDatesList) {
+        if (d == date) {
+            return true;
+        }
+    }
+    return false;
+}
+void Vendor::cancelBooking(const std::string& date) {
+    for (auto it = bookedDatesList.begin(); it != bookedDatesList.end(); ++it) {
+        if (*it == date) {
+            bookedDatesList.erase(it);
+            return;
+        }
+    }
+}
+void Vendor::cancelWaitList(const std::string& date) {
+    for (auto it = waitingListDatesList.begin(); it != waitingListDatesList.end(); ++it) {
+        if (*it == date) {
+            waitingListDatesList.erase(it);
+            return;
+        }
+    }
 }
 
 
 UserType Vendor::getUserType() const {return VENDOR;}
 
-std::string Vendor::getBookedDate() const {return bookedDate;}
-
 VendorType Vendor::getType() const {return type;}
 
 //void Vendor::setBooking(const std::string& date) {bookedDate = date;}
 
-void Vendor::cancelBooking() {bookedDate = "";}
 
 //std::string Vendor::getUsername() const {return username;}
 
@@ -75,6 +102,10 @@ std::string Vendor::getBusinessName() const {return businessName;}
 //Instead of setting date, add date to thsi vendor's bookedDatesList
 void Vendor::addBooking(const std::string& date){
     bookedDatesList.push_back(date);
+}
+
+void Vendor::addWaitingListDate(const std::string& date){
+    waitingListDatesList.push_back(date);
 }
 
 std::string Vendor::getEmail() const {return email;}

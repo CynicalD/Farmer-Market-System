@@ -23,22 +23,14 @@ BookingStatusResult MarketSchedule::book(Vendor* vendor, const std::string& date
 
     //two vendor checks before being able to book
 
-    if (vendor->isAlreadyBooked(date)) {return FAILURE_ALREADY_BOOKED;}
-    else if (vendor->getBookedDatesListSize() >=1)
-        {return FAILURE_MULTIPLE_BOOKINGS;}
+    if (vendor->isDateBooked(date)) {return FAILURE_ALREADY_BOOKED;}
+    if (vendor->isWaitingListDateBooked(date)) {return FAILURE_ALREADY_IN_WAITLIST;}
     
     //get current week (date) and delegate to taht week
     MarketDate* d = getDate(date);    
     if (!d) {return FAILURE_UNKNOWN;}
 
     BookingStatusResult result = d->bookVendor(vendor);
-
-    // if successful, remove from all waitlists in the schedule
-    if (result == SUCCESS) {
-        for (MarketDate& md : dates) {
-            md.removeFromWaitlist(vendor);
-        }
-    }
 
     return result;
 

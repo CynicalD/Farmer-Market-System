@@ -6,7 +6,7 @@
 #include <queue>
 #include "vendor.h"
 
-enum BookingStatusResult {SUCCESS, WAITLIST, FAILURE_ALREADY_BOOKED, FAILURE_MULTIPLE_BOOKINGS, FAILURE_UNKNOWN};
+enum BookingStatusResult {SUCCESS, WAITLIST, FAILURE_ALREADY_BOOKED, FAILURE_ALREADY_IN_WAITLIST, FAILURE_UNKNOWN};
 
 class MarketDate {
     private:

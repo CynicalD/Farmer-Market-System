@@ -16,7 +16,6 @@ class Vendor : public User {
         std::string phone;
         std::string address;
         VendorType type;
-        std::string bookedDate;
 
         // Compliance info
         std::string businessLicenseNumber;
@@ -69,16 +68,20 @@ class Vendor : public User {
         
         const std::vector<std::string>& getBookedDatesList() const;
         bool isDateBooked(const std::string& date) const;
+        bool isWaitingListDateBooked(const std::string& date) const;
         //void setBooking(const std::string& date);
-        void cancelBooking();
+        void cancelBooking(const std::string& date);
+        void cancelWaitList(const std::string& date);
 
         //complaint checker moved here form mainwindow.cpp
         bool isCompliant(const std::string& seasonEndDate) const;
 
         //List of a vendor's booked dates 
         std::vector<std::string> bookedDatesList;
-        const int getBookedDatesListSize() const; 
-        bool isAlreadyBooked(const std::string& date) const;
+        std::vector<std::string> waitingListDatesList;
+
+        int getBookedDatesListSize() const;
+        const std::vector<std::string>& getBookedDates() const;
 
         void addBooking(const std::string& date);
         //make a method to check if a specific date is already in their booked dates
@@ -86,6 +89,9 @@ class Vendor : public User {
         //check if vendores booked dates is 4 -> if so, return false
         //check if the date vendor is trying to book is in their booked dates -> if so, return false
         //add date to vendors booked dates, and update vendors booked dates container, return true
+
+        //Just to keep track of which waiting lists the vendor is in
+        void addWaitingListDate(const std::string& date);
 
 };
 
