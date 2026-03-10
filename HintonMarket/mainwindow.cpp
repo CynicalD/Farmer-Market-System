@@ -97,7 +97,7 @@ MainWindow::MainWindow(QWidget *parent)
         "INS-3001", "TD Insurance", "2026-09-30", 
         "", ""   // No food cert
     ));
-
+    /* 
     //This is for testing waitlist _______________________
     std::string date = schedule.getDates()[0].getDate();
     schedule.book(static_cast<Vendor*>(users[0]), date);
@@ -108,7 +108,7 @@ MainWindow::MainWindow(QWidget *parent)
     schedule.book(static_cast<Vendor*>(users[3]), date2);
     //This is for testing waitlist _______________________
     //Llog in as Bob4 to test
-
+    */
     currentUser = nullptr;
 
     // Operator
@@ -353,9 +353,6 @@ void MainWindow::UpdateMarketScheduleUI() {
             } else {
                 BookStallButtons[i]->setText("Join Waiting List");
             }
-
-
-
     }
 }
 
@@ -374,17 +371,33 @@ void MainWindow::UpdateVendorWaitlistUI()
         QString dateText = QString::fromStdString(date.getDate());
         QString displayText = dateText + " - Spot " + QString::number(spot);
 
-        QListWidgetItem *item = new QListWidgetItem(displayText);
+        QListWidgetItem *item = new QListWidgetItem(ui->activeWaitlist);
+        QPushButton *cancelWaitlist = new QPushButton(displayText);
 
-        ui->activeWaitlist->addItem(item);
+        connect(cancelWaitlist, &QPushButton::clicked, this, [this, date] () {
+            currentVendor->cancelWaitList(date.getDate());
+            schedule.getDate(date.getDate())->removeFromWaitlist(currentVendor);
+        });
+
+           ui->activeWaitlist->setItemWidget(item, cancelWaitlist);
     }
 }
 
+
+//This now treats the active bookigns ås a push button not text, so vendor can press
 void MainWindow::UpdateVendorBookingsUI()
 {
     ui->activeBookings->clear();
     for (const auto& date : currentVendor->getBookedDates()) {
-        ui->activeBookings->addItem(QString::fromStdString(date));
+        QListWidgetItem *item = new QListWidgetItem(ui->activeBookings);
+        QPushButton *cancelBooking = new QPushButton(QString::fromStdString(date));
+
+        connect(cancelBooking, &QPushButton::clicked, this, [this, date] () {
+            currentVendor->cancelBooking(date);
+            schedule.getDate(date)->cancelVendor(currentVendor);
+        });
+
+        ui->activeBookings->setItemWidget(item, cancelBooking);
     }
 }
 

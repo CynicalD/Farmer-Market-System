@@ -36,5 +36,6 @@ private slots:
     void UpdateVendorBookingsUI();
     void handleMarketScheduleNavigate();
     void handleVendorDashboardNavigate();
+
 };
 #endif // MAINWINDOW_H
