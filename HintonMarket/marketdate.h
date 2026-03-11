@@ -18,6 +18,9 @@ class MarketDate {
         std::queue<Vendor*> foodWaitlist;
         std::queue<Vendor*> artisanWaitlist;
 
+        Vendor* reservedFoodVendor = nullptr;
+        Vendor* reservedArtisanVendor = nullptr;
+
     public:
         MarketDate(std::string date);
 
@@ -29,6 +32,7 @@ class MarketDate {
         int getSpotInQueue(Vendor* vendor) const;
         void cancelVendor(Vendor* vendor);
         void removeFromWaitlist(Vendor* vendor);
+        Vendor* getReservedVendor(VendorType type) const;
 };
 
 #endif

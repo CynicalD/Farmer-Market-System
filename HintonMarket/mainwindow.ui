@@ -276,7 +276,7 @@ p, li { white-space: pre-wrap; }
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
       <property name="currentIndex">
-       <number>1</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="BusinessLicenceTab">
        <attribute name="title">
@@ -891,7 +891,7 @@ p, li { white-space: pre-wrap; }
         <x>30</x>
         <y>360</y>
         <width>361</width>
-        <height>141</height>
+        <height>151</height>
        </rect>
       </property>
       <property name="title">
@@ -903,9 +903,9 @@ p, li { white-space: pre-wrap; }
       <widget class="QLabel" name="vendorNextAlertLabel">
        <property name="geometry">
         <rect>
-         <x>0</x>
+         <x>10</x>
          <y>30</y>
-         <width>361</width>
+         <width>341</width>
          <height>20</height>
         </rect>
        </property>
@@ -919,10 +919,10 @@ p, li { white-space: pre-wrap; }
       <widget class="QLabel" name="stallCancelAlertLabel">
        <property name="geometry">
         <rect>
-         <x>0</x>
+         <x>10</x>
          <y>90</y>
-         <width>361</width>
-         <height>17</height>
+         <width>341</width>
+         <height>20</height>
         </rect>
        </property>
        <property name="text">
@@ -932,14 +932,27 @@ p, li { white-space: pre-wrap; }
       <widget class="QLabel" name="stallBookingAlert">
        <property name="geometry">
         <rect>
-         <x>0</x>
+         <x>10</x>
          <y>60</y>
-         <width>361</width>
+         <width>341</width>
          <height>20</height>
         </rect>
        </property>
        <property name="text">
         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;Confirm Stall Booking Alert&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="waitlistCancelAlertLabel">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>120</y>
+         <width>341</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;Waitlist Cancellation Alert&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
       </widget>
      </widget>
@@ -1204,44 +1217,6 @@ p, li { white-space: pre-wrap; }
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="CancelStallBookings">
-     <widget class="QLabel" name="bookedStallList">
-      <property name="geometry">
-       <rect>
-        <x>220</x>
-        <y>0</y>
-        <width>371</width>
-        <height>131</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Cancel Booked Stalls&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-      </property>
-     </widget>
-     <widget class="QListWidget" name="stallList_2">
-      <property name="geometry">
-       <rect>
-        <x>290</x>
-        <y>110</y>
-        <width>251</width>
-        <height>211</height>
-       </rect>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="cancelBookedStallButton">
-      <property name="geometry">
-       <rect>
-        <x>290</x>
-        <y>330</y>
-        <width>251</width>
-        <height>25</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Cancel Booking</string>
-      </property>
-     </widget>
-    </widget>
     <widget class="QWidget" name="SignOutPage">
      <widget class="QPushButton" name="SignOutOkButton">
       <property name="geometry">
@@ -1267,44 +1242,6 @@ p, li { white-space: pre-wrap; }
       </property>
       <property name="text">
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:12pt; font-weight:600;&quot;&gt;Successfully Signed Out!&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-      </property>
-     </widget>
-    </widget>
-    <widget class="QWidget" name="CancelWaitlist">
-     <widget class="QPushButton" name="CanelWaitlistButton">
-      <property name="geometry">
-       <rect>
-        <x>280</x>
-        <y>340</y>
-        <width>251</width>
-        <height>25</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Cancel Booking</string>
-      </property>
-     </widget>
-     <widget class="QListWidget" name="waitlistList">
-      <property name="geometry">
-       <rect>
-        <x>280</x>
-        <y>120</y>
-        <width>251</width>
-        <height>211</height>
-       </rect>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_10">
-      <property name="geometry">
-       <rect>
-        <x>210</x>
-        <y>10</y>
-        <width>371</width>
-        <height>131</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:20pt;&quot;&gt;Cancel Waitlisted Stalls&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
     </widget>

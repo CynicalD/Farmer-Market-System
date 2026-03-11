@@ -68,6 +68,7 @@ bool Vendor::isWaitingListDateBooked(const std::string& date) const {
     }
     return false;
 }
+
 void Vendor::cancelBooking(const std::string& date) {
     for (auto it = bookedDatesList.begin(); it != bookedDatesList.end(); ++it) {
         if (*it == date) {
@@ -76,6 +77,7 @@ void Vendor::cancelBooking(const std::string& date) {
         }
     }
 }
+
 void Vendor::cancelWaitList(const std::string& date) {
     for (auto it = waitingListDatesList.begin(); it != waitingListDatesList.end(); ++it) {
         if (*it == date) {

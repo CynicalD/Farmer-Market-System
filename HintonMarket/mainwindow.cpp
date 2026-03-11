@@ -247,9 +247,24 @@ void MainWindow::handleSignIn()
                  ui->stallCancelAlertLabel->setText("");
                  ui->stallCancelAlertLabel->setStyleSheet("color: red;");
 
-                 ui->vendorNextAlertLabel->setText("");
-                 ui->vendorNextAlertLabel->setStyleSheet("color: red;");
+                 ui->waitlistCancelAlertLabel->setText("");
+                 ui->waitlistCancelAlertLabel->setStyleSheet("color: red;");
 
+                 bool reservationFound = false;
+                 for (const MarketDate& d : schedule.getDates()) {
+                     if (d.getReservedVendor(currentVendor->getType()) == currentVendor) {
+                         QString message = "A stall is now available for " + QString::fromStdString(d.getDate());
+                         ui->vendorNextAlertLabel->setText(message);
+                         reservationFound = true;
+                         break;
+                     }
+                 }
+
+                 if (!reservationFound) {
+                     ui->vendorNextAlertLabel->setText("");
+                 }
+
+                 ui->vendorNextAlertLabel->setStyleSheet("color: red;");
 
                  ui->stackedWidget->setCurrentWidget(ui->VendorStatusDashBoard);
 
@@ -297,7 +312,7 @@ void MainWindow::handleLogOut(){
     //I ssues not clearing the added elements in HandleBook:
     ui->activeBookings->clear();
     ui->activeWaitlist->clear();
-    ui->waitlistList->clear();
+    //ui->waitlistList->clear();
     ui->stackedWidget->setCurrentWidget(ui->SignOutPage);
 }
 
@@ -340,13 +355,23 @@ void MainWindow::UpdateMarketScheduleUI() {
 
         MarketDateTitle[i]->setTitle(QString::fromStdString(dates[i].getDate()));
 
-        artisanLabels[i]->setText(
-            QString("Artisan Spots Available: %1").arg(dates[i].getCapacity(ARTISAN))
-        );
+        int artisanCap = dates[i].getCapacity(ARTISAN);
+        int foodCap = dates[i].getCapacity(FOOD);
 
-        foodLabels[i]->setText(
-            QString("Food Spots Available: %1").arg(dates[i].getCapacity(FOOD))
-        );
+        QString artisanText = QString("Artisan Spots Available: %1").arg(artisanCap);
+        QString foodText = QString("Food Spots Available: %1").arg(foodCap);
+
+        // check if spot is reserved
+        if (dates[i].getReservedVendor(ARTISAN) != nullptr) {
+            artisanText += " (Waitlist Priority)";
+        }
+
+        if (dates[i].getReservedVendor(FOOD) != nullptr) {
+            foodText += " (Waitlist Priority)";
+        }
+
+        artisanLabels[i]->setText(artisanText);
+        foodLabels[i]->setText(foodText);
 
         if (dates[i].getCapacity(currentVendor->getType()) > 0) {
                 BookStallButtons[i]->setText("Book Stall");
@@ -375,16 +400,28 @@ void MainWindow::UpdateVendorWaitlistUI()
         QPushButton *cancelWaitlist = new QPushButton(displayText);
 
         connect(cancelWaitlist, &QPushButton::clicked, this, [this, date] () {
-            currentVendor->cancelWaitList(date.getDate());
-            schedule.getDate(date.getDate())->removeFromWaitlist(currentVendor);
+            QString message = "Cancel waitlist for " + QString::fromStdString(date.getDate()) + "?";
+
+            QMessageBox::StandardButton reply;
+
+            reply = QMessageBox::question(this, "Cancel Waitlist", message, QMessageBox::Yes | QMessageBox::No);
+
+            if (reply == QMessageBox::Yes) {
+
+                currentVendor->cancelWaitList(date.getDate());
+                schedule.getDate(date.getDate())->removeFromWaitlist(currentVendor);
+                ui->waitlistCancelAlertLabel->setText("Waitlist Cancelled for " + QString::fromStdString(date.getDate()));
+
+                // refresh UI after cancellation
+                UpdateVendorWaitlistUI();
+            }
         });
 
-           ui->activeWaitlist->setItemWidget(item, cancelWaitlist);
+        ui->activeWaitlist->setItemWidget(item, cancelWaitlist);
     }
 }
 
-
-//This now treats the active bookigns ås a push button not text, so vendor can press
+//This now treats the active bookigns as a push button not text, so vendor can press
 void MainWindow::UpdateVendorBookingsUI()
 {
     ui->activeBookings->clear();
@@ -393,8 +430,22 @@ void MainWindow::UpdateVendorBookingsUI()
         QPushButton *cancelBooking = new QPushButton(QString::fromStdString(date));
 
         connect(cancelBooking, &QPushButton::clicked, this, [this, date] () {
-            currentVendor->cancelBooking(date);
-            schedule.getDate(date)->cancelVendor(currentVendor);
+
+            QMessageBox::StandardButton reply;
+
+            QString message = "Are you sure you want to cancel your booking for " + QString::fromStdString(date) + "?";
+
+            reply = QMessageBox::question(this, "Cancel Booking", message, QMessageBox::Yes | QMessageBox::No);
+
+            if (reply == QMessageBox::Yes) {
+
+                currentVendor->cancelBooking(date);
+                schedule.getDate(date)->cancelVendor(currentVendor);
+                ui->stallCancelAlertLabel->setText("Booking Cancelled for " + QString::fromStdString(date));
+
+                // refresh UI after cancellation
+                UpdateVendorBookingsUI();
+             }
         });
 
         ui->activeBookings->setItemWidget(item, cancelBooking);

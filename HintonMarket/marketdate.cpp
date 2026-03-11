@@ -23,6 +23,15 @@ int MarketDate::getCapacity(VendorType type) const {
 
 BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
 
+    // reservation check
+    if (vendor->getType() == FOOD) {
+        if (reservedFoodVendor != nullptr && reservedFoodVendor != vendor)
+            return WAITLIST; // block booking
+    } else {
+        if (reservedArtisanVendor != nullptr && reservedArtisanVendor != vendor)
+            return WAITLIST;
+    }
+
     //this if adds to waitlist if full
     if (!hasCapacity(vendor->getType())) {
         if (vendor->getType() == FOOD)
@@ -33,11 +42,25 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         vendor->addWaitingListDate(date);
         return WAITLIST;
     }
-    //this if adds to vendor list
-    if (vendor->getType() == FOOD)
+
+    if (vendor->getType() == FOOD) {
+
+        if (reservedFoodVendor == vendor) {
+            reservedFoodVendor = nullptr;
+            foodWaitlist.pop();
+        }
+
         foodVendors.push_back(vendor);
-    else
+
+    } else {
+
+        if (reservedArtisanVendor == vendor) {
+            reservedArtisanVendor = nullptr;
+            artisanWaitlist.pop();
+        }
+
         artisanVendors.push_back(vendor);
+    }
 
     vendor->addBooking(date);
     return SUCCESS;
@@ -77,6 +100,13 @@ void MarketDate::cancelVendor(Vendor* vendor) {
     }
 
     vendor->cancelBooking(date);
+
+    // reserve spot for first waitlist vendor
+    if (vendor->getType() == FOOD) {
+        if (!foodWaitlist.empty()) reservedFoodVendor = foodWaitlist.front();
+    } else {
+        if (!artisanWaitlist.empty()) reservedArtisanVendor = artisanWaitlist.front();
+    }
 }
 
 void MarketDate::removeFromWaitlist(Vendor* vendor) {
@@ -92,4 +122,25 @@ void MarketDate::removeFromWaitlist(Vendor* vendor) {
 
     removeVendorFromQueue(foodWaitlist);
     removeVendorFromQueue(artisanWaitlist);
+
+    if (vendor->getType() == FOOD) {
+        if (reservedFoodVendor == vendor) {
+            if (!foodWaitlist.empty())
+                reservedFoodVendor = foodWaitlist.front();
+            else
+                reservedFoodVendor = nullptr;
+        }
+    } else {
+        if (reservedArtisanVendor == vendor) {
+            if (!artisanWaitlist.empty())
+                reservedArtisanVendor = artisanWaitlist.front();
+            else
+                reservedArtisanVendor = nullptr;
+        }
+    }
+}
+
+Vendor* MarketDate::getReservedVendor(VendorType type) const {
+    if (type == FOOD) return reservedFoodVendor;
+    else return reservedArtisanVendor;
 }
