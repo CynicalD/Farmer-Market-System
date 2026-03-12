@@ -23,23 +23,45 @@ int MarketDate::getCapacity(VendorType type) const {
 
 BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
 
-    // reservation check
-    if (vendor->getType() == FOOD) {
-        if (reservedFoodVendor != nullptr && reservedFoodVendor != vendor)
-            return WAITLIST; // block booking
-    } else {
-        if (reservedArtisanVendor != nullptr && reservedArtisanVendor != vendor)
-            return WAITLIST;
-    }
+//    // reservation check
+//    if (vendor->getType() == FOOD) {
+//        if (reservedFoodVendor != nullptr && reservedFoodVendor != vendor)
+//            return WAITLIST; // block booking
+//    } else {
+//        if (reservedArtisanVendor != nullptr && reservedArtisanVendor != vendor)
+//            return WAITLIST;
+//    }
 
     //this if adds to waitlist if full
+
+    // if a spot is reserved for someone else, treat as full
+    if (vendor->getType() == FOOD) {
+        if (reservedFoodVendor != nullptr && reservedFoodVendor != vendor) {
+            if (getSpotInQueue(vendor) == -1) {
+                foodWaitlist.push(vendor);
+                vendor->addWaitingListDate(date);
+            }
+            return WAITLIST;
+        }
+    } else {
+        if (reservedArtisanVendor != nullptr && reservedArtisanVendor != vendor) {
+            if (getSpotInQueue(vendor) == -1) {
+                artisanWaitlist.push(vendor);
+                vendor->addWaitingListDate(date);
+            }
+            return WAITLIST;
+        }
+    }
+
     if (!hasCapacity(vendor->getType())) {
-        if (vendor->getType() == FOOD)
-            foodWaitlist.push(vendor);
-        else
-            artisanWaitlist.push(vendor);
+
+        // prevent duplicate entries in waitlist
+        if (getSpotInQueue(vendor) != -1) return FAILURE_ALREADY_IN_WAITLIST;
+        if (vendor->getType() == FOOD) foodWaitlist.push(vendor);
+        else artisanWaitlist.push(vendor);
 
         vendor->addWaitingListDate(date);
+
         return WAITLIST;
     }
 
@@ -48,6 +70,7 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         if (reservedFoodVendor == vendor) {
             reservedFoodVendor = nullptr;
             foodWaitlist.pop();
+            vendor->cancelWaitList(date);
         }
 
         foodVendors.push_back(vendor);
@@ -57,6 +80,7 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         if (reservedArtisanVendor == vendor) {
             reservedArtisanVendor = nullptr;
             artisanWaitlist.pop();
+            vendor->cancelWaitList(date);
         }
 
         artisanVendors.push_back(vendor);
@@ -138,6 +162,8 @@ void MarketDate::removeFromWaitlist(Vendor* vendor) {
                 reservedArtisanVendor = nullptr;
         }
     }
+
+    vendor->cancelWaitList(date);
 }
 
 Vendor* MarketDate::getReservedVendor(VendorType type) const {
