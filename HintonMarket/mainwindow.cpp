@@ -15,10 +15,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->stackedWidget->setCurrentWidget(ui->SignInPage);
 
-    // Testing vendor
-    // currentVendor = new Vendor("alice", "Alice Bakery", FOOD);
-
     // 5 dummy users (3 vendors, 1 operator, 1 admin. * Bob2 is duplicate of Bob for test)
+    //Food vendors
     users.push_back(new Vendor(
         "Alice",
         "Alice Bakery",
@@ -47,10 +45,10 @@ MainWindow::MainWindow(QWidget *parent)
 
     users.push_back(new Vendor(
         "John",
-        "John Foods",
+        "John's HotDog Stand",
         "John Smith",
         "John@email.com",
-        "6132-222-2222",
+        "6132-333-3333",
         "4562 Oak Ave",
         FOOD,
         "LIC-10022", "2026-09-30",
@@ -59,70 +57,84 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "Mike",
-        "Mike Foods",
-        "Mike Smith",
-        "Mike@email.com",
-        "6132-222-22232",
+        "Darell",
+        "Darrel Combs' Treats",
+        "Darrel Combs",
+        "Darell@email.com",
+        "613-555-5555",
         "45623 Oak Ave",
-        FOOD,
+        ARTISAN,
         "LIC-10022", "2026-09-30",
         "INS-20022", "Scotiabank", "2026-09-30",
         "FOOD-30022", "2026-09-30"
     ));
 
-    users.push_back(new Vendor(
-        "Diddy",
-        "Diddy Foods",
-        "Diddy Combs",
-        "Diddy@email.com",
-        "6132-222-22232",
-        "45623 Oak Ave",
-        FOOD,
-        "LIC-10022", "2026-09-30",
-        "INS-20022", "Scotiabank", "2026-09-30",
-        "FOOD-30022", "2026-09-30"
-    ));
-
-
+    //Artisan vendors
     users.push_back(new Vendor(
         "Eve",
         "Eve Art Studio",
         "Eve Brown",
         "eve@email.com",
-        "613-555-5555",
+        "613-666-6666",
         "789 Pine Rd",
         ARTISAN,
         "LIC-2001", "2026-09-30",
         "INS-3001", "TD Insurance", "2026-09-30", 
         "", ""   // No food cert
     ));
-    /* 
-    //This is for testing waitlist _______________________
-    std::string date = schedule.getDates()[0].getDate();
-    schedule.book(static_cast<Vendor*>(users[0]), date);
-    schedule.book(static_cast<Vendor*>(users[1]), date);
 
-    std::string date2 = schedule.getDates()[1].getDate();
-    schedule.book(static_cast<Vendor*>(users[2]), date2);
-    schedule.book(static_cast<Vendor*>(users[3]), date2);
-    //This is for testing waitlist _______________________
-    //Llog in as Bob4 to test
-    */
+     users.push_back(new Vendor(
+        "Moses",
+        "Moses Ship Showcase",
+        "Moses Crete",
+        "moses@email.com",
+        "613-666-6666",
+        "789 Pine Rd",
+        ARTISAN,
+        "LIC-2001", "2026-09-30",
+        "INS-3001", "TD Insurance", "2026-09-30", 
+        "", ""   // No food cert
+    ));
+     users.push_back(new Vendor(
+        "Mathew",
+        "Mathew's Gallery ",
+        "Mathew Mcconaughey",
+        "math@email.com",
+        "613-777-7777",
+        "789 Pine Rd",
+        ARTISAN,
+        "LIC-2001", "2026-09-30",
+        "INS-3001", "TD Insurance", "2026-09-30", 
+        "", ""   // No food cert
+    ));
+     users.push_back(new Vendor(
+        "Micheal",
+        "Micheal's Pots ",
+        "Micheal Santa",
+        "micheal@email.com",
+        "613-888-8888",
+        "789 Pine Rd",
+        ARTISAN,
+        "LIC-2001", "2026-09-30",
+        "INS-3001", "TD Insurance", "2026-09-30", 
+        "", ""   // No food cert
+    ));
+
     currentUser = nullptr;
 
     // Operator
     users.push_back(new MarketOperator(
-        "Michael",
-        "Michael Turner"
+        "Timmy",
+        "Timy Turner"
     ));
 
     // Admin
     users.push_back(new SystemAdministrator(
-        "sarah",
+        "Sarah",
         "Sarah Patel"
     ));
-
+    
+    //Welcome page and user
     connect(ui->SignInButton, &QPushButton::clicked, this, &MainWindow::handleSignIn);
     connect(ui->LogoutButton, &QPushButton::clicked, this, &MainWindow::handleLogOut);
     connect(ui->SignOutOkButton, &QPushButton::clicked, this, &MainWindow::handleSignOutOk);
