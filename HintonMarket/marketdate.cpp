@@ -48,6 +48,7 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         if (reservedFoodVendor == vendor) {
             reservedFoodVendor = nullptr;
             foodWaitlist.pop();
+            vendor->cancelWaitList(date);
         }
 
         foodVendors.push_back(vendor);
@@ -57,6 +58,7 @@ BookingStatusResult MarketDate::bookVendor(Vendor* vendor) {
         if (reservedArtisanVendor == vendor) {
             reservedArtisanVendor = nullptr;
             artisanWaitlist.pop();
+            vendor->cancelWaitList(date);
         }
 
         artisanVendors.push_back(vendor);
