@@ -172,16 +172,20 @@ void MainWindow::handleBook(const QString& date)
 
     } else if (status == WAITLIST) {
         ui->stallBookingAlert->setText("Addded to waitlist for " + date);
-
-
         QMessageBox::information(this, "Waid to waitlist Added",
                                  "You have been added to the waitlist for " + date);
     } else if (status == FAILURE_ALREADY_BOOKED) {
         QMessageBox::critical(this, "ERROR: Already Booked",
                                  "You have already booked / are in the waitlist for " + date);
     } else if (status == FAILURE_ALREADY_IN_WAITLIST) {
-        QMessageBox::critical(this, "ERROR: Already in waitlist",
-                                 "You can only be in the waitlist once");
+        if (schedule.getDate(dateStr)->hasCapacity(currentVendor->getType())){
+            QMessageBox::critical(this, "ERROR: Already in waitlist",
+                                     "You are not first in the waitlist");
+        }
+        else{
+            QMessageBox::critical(this, "ERROR: Already in waitlist",
+                                     "You can only be in the waitlist once");
+        }
     } else if (status == FAILURE_UNKNOWN) {
         QMessageBox::critical(this, "ERROR: UNKOWN",
                                  "UNKNOWN ERROR");
