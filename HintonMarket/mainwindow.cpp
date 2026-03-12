@@ -34,7 +34,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     users.push_back(new Vendor(
         "Bob",
-        "Bob Foods",
+        "Bob Food",
         "Bob Smith",
         "bob@email.com",
         "613-222-2222",
@@ -46,10 +46,10 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "Bob2",
-        "Bob Foods2",
-        "Bob Smith2",
-        "bob2@email.com",
+        "John",
+        "John Foods",
+        "John Smith",
+        "John@email.com",
         "6132-222-2222",
         "4562 Oak Ave",
         FOOD,
@@ -59,10 +59,10 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "Bob3",
-        "Bob Foods3",
-        "Bob Smith3",
-        "bob3@email.com",
+        "Mike",
+        "Mike Foods",
+        "Mike Smith",
+        "Mike@email.com",
         "6132-222-22232",
         "45623 Oak Ave",
         FOOD,
@@ -72,10 +72,10 @@ MainWindow::MainWindow(QWidget *parent)
     ));
 
     users.push_back(new Vendor(
-        "Bob4",
-        "Bob Foods3",
-        "Bob Smith3",
-        "bob3@email.com",
+        "Diddy",
+        "Diddy Foods",
+        "Diddy Combs",
+        "Diddy@email.com",
         "6132-222-22232",
         "45623 Oak Ave",
         FOOD,
